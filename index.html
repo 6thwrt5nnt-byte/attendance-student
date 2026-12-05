@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="emerald">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14532d">
+    <link rel="icon" href="data:,">
+    <title>تسجيل الحضور</title>
+    <style>/* =====================================================================
+   منصة الحضور الإلكتروني — نظام الألوان والثيمات (الإصدار 3.2)
+   خمسة ثيمات بلا أي لون أزرق: الزمرد، الملكي، الطين، الياقوت، الليل
+   ===================================================================== */
+
+:root, [data-theme="emerald"] {
+    --primary: #166534;  --primary-dark: #14532d;  --primary-soft: #e8f5ec;  --primary-ink: #0f3d22;
+    --accent: #c9940a;   --accent-dark: #a16207;   --accent-soft: #fdf6dc;
+    --bg: #f5f3ec;       --bg-pattern: #ebe7d9;
+    --card: #ffffff;     --text: #1f2a1f;          --muted: #6b6b5e;
+    --border: #d9d4c3;   --line: #ece8dc;          --input: #fffdf8;
+    --header: linear-gradient(120deg, #0f3d22 0%, #166534 55%, #3f6212 100%);
+    --hero: linear-gradient(140deg, #14532d 0%, #166534 45%, #4d7c0f 100%);
+    --stage: radial-gradient(1200px 600px at 85% -10%, #2f6b2a 0%, transparent 60%),
+             radial-gradient(900px 500px at -10% 110%, #5a4a0a 0%, transparent 55%), #0b2416;
+    --pin: #facc15;      --glow: rgba(250, 204, 21, .35);
+    --shadow: 0 10px 30px -12px rgba(20, 60, 30, .25);
+}
+[data-theme="royal"] {
+    --primary: #7e22ce;  --primary-dark: #581c87;  --primary-soft: #f5ecfd;  --primary-ink: #3b0764;
+    --accent: #ea580c;   --accent-dark: #c2410c;   --accent-soft: #fff1e6;
+    --bg: #f8f4fa;       --bg-pattern: #efe6f4;
+    --card: #ffffff;     --text: #2a1733;          --muted: #6f5f78;
+    --border: #e0d2e8;   --line: #efe5f4;          --input: #fffcff;
+    --header: linear-gradient(120deg, #3b0764 0%, #6b21a8 50%, #a21caf 100%);
+    --hero: linear-gradient(140deg, #581c87 0%, #7e22ce 50%, #c026d3 100%);
+    --stage: radial-gradient(1200px 600px at 85% -10%, #7e22ce 0%, transparent 60%),
+             radial-gradient(900px 500px at -10% 110%, #9a3412 0%, transparent 55%), #1d0a28;
+    --pin: #fdba74;      --glow: rgba(253, 186, 116, .4);
+    --shadow: 0 10px 30px -12px rgba(88, 28, 135, .28);
+}
+[data-theme="clay"] {
+    --primary: #b4471b;  --primary-dark: #8a3313;  --primary-soft: #fcefe6;  --primary-ink: #5a1f0a;
+    --accent: #be185d;   --accent-dark: #9d174d;   --accent-soft: #fde8f0;
+    --bg: #faf5ef;       --bg-pattern: #f1e7dc;
+    --card: #ffffff;     --text: #2e1d14;          --muted: #7a6558;
+    --border: #e8d8ca;   --line: #f2e8de;          --input: #fffcf8;
+    --header: linear-gradient(120deg, #5a1f0a 0%, #9a3412 50%, #c2410c 100%);
+    --hero: linear-gradient(140deg, #7c2d12 0%, #b4471b 50%, #d97706 100%);
+    --stage: radial-gradient(1200px 600px at 85% -10%, #9a3412 0%, transparent 60%),
+             radial-gradient(900px 500px at -10% 110%, #831843 0%, transparent 55%), #231008;
+    --pin: #fde68a;      --glow: rgba(253, 230, 138, .35);
+    --shadow: 0 10px 30px -12px rgba(124, 45, 18, .28);
+}
+[data-theme="ruby"] {
+    --primary: #be123c;  --primary-dark: #881337;  --primary-soft: #fdecef;  --primary-ink: #4c0519;
+    --accent: #d97706;   --accent-dark: #b45309;   --accent-soft: #fef5e4;
+    --bg: #fbf6f4;       --bg-pattern: #f3e8e5;
+    --card: #ffffff;     --text: #2d1418;          --muted: #7b5f63;
+    --border: #ecd6da;   --line: #f5e8ea;          --input: #fffbfb;
+    --header: linear-gradient(120deg, #4c0519 0%, #881337 50%, #be123c 100%);
+    --hero: linear-gradient(140deg, #881337 0%, #be123c 50%, #e11d48 100%);
+    --stage: radial-gradient(1200px 600px at 85% -10%, #9f1239 0%, transparent 60%),
+             radial-gradient(900px 500px at -10% 110%, #78350f 0%, transparent 55%), #22060c;
+    --pin: #fcd34d;      --glow: rgba(252, 211, 77, .35);
+    --shadow: 0 10px 30px -12px rgba(136, 19, 55, .28);
+}
+[data-theme="night"] {
+    --primary: #f59e0b;  --primary-dark: #d97706;  --primary-soft: #33270f;  --primary-ink: #fde68a;
+    --accent: #84cc16;   --accent-dark: #65a30d;   --accent-soft: #24300f;
+    --bg: #161412;       --bg-pattern: #1d1a17;
+    --card: #221f1c;     --text: #f3efe8;          --muted: #a8a096;
+    --border: #3b3631;   --line: #2e2a26;          --input: #1b1916;
+    --header: linear-gradient(120deg, #0c0a09 0%, #1c1917 55%, #3a2a0c 100%);
+    --hero: linear-gradient(140deg, #1c1917 0%, #292524 50%, #4a3208 100%);
+    --stage: radial-gradient(1200px 600px at 85% -10%, #3a2a0c 0%, transparent 60%),
+             radial-gradient(900px 500px at -10% 110%, #1f2d0b 0%, transparent 55%), #0c0a09;
+    --pin: #fbbf24;      --glow: rgba(251, 191, 36, .35);
+    --shadow: 0 10px 30px -12px rgba(0, 0, 0, .6);
+}
+
+/* ألوان حالات الحضور (ثابتة في كل الثيمات وبلا أزرق) */
+:root {
+    --ok-bg: #dcfce7;   --ok-fg: #166534;   --ok-bd: #86efac;
+    --late-bg: #fef3c7; --late-fg: #92400e; --late-bd: #fcd34d;
+    --exc-bg: #f3e8ff;  --exc-fg: #6b21a8;  --exc-bd: #d8b4fe;
+    --bad-bg: #fee2e2;  --bad-fg: #991b1b;  --bad-bd: #fca5a5;
+    --radius: 16px;
+}
+[data-theme="night"] {
+    --ok-bg: #12331d;   --ok-fg: #86efac;   --ok-bd: #166534;
+    --late-bg: #3a2a0c; --late-fg: #fcd34d; --late-bd: #92400e;
+    --exc-bg: #2e1a3f;  --exc-fg: #e9d5ff;  --exc-bd: #6b21a8;
+    --bad-bg: #3b1215;  --bad-fg: #fca5a5;  --bad-bd: #991b1b;
+}
+
+/* ---------------------------------------------------------------- الأساس */
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Geeza Pro', Arial, sans-serif; }
+html { background: var(--bg); }
+body {
+    margin: 0; color: var(--text); min-height: 100vh;
+    background:
+        radial-gradient(circle at 1px 1px, var(--bg-pattern) 1px, transparent 0) 0 0 / 22px 22px,
+        var(--bg);
+}
+::selection { background: var(--accent); color: #fff; }
+a { color: var(--primary); }
+
+header.top {
+    background: var(--header); color: #fff; padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 6px 24px -10px rgba(0,0,0,.45); position: relative; overflow: hidden;
+}
+header.top::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(500px 140px at 15% 0%, rgba(255,255,255,.14), transparent 70%);
+}
+header.top .brand { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+.logo {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+}
+.logo svg { width: 24px; height: 24px; }
+header.top h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: .2px; }
+header.top .sub { font-size: .82rem; opacity: .85; margin-top: 2px; }
+header.top > *:last-child { position: relative; z-index: 1; }
+
+.container { max-width: 1040px; margin: 24px auto 40px; padding: 0 14px; }
+.narrow { max-width: 520px; }
+.card {
+    background: var(--card); border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.card-accent { border-top: 4px solid var(--accent); }
+h2, h3 { margin-top: 0; color: var(--primary-ink); }
+[data-theme="night"] h2, [data-theme="night"] h3 { color: var(--text); }
+h3 { font-size: 1.06rem; display: flex; align-items: center; gap: 8px; }
+h3 .ic { width: 28px; height: 28px; border-radius: 8px; display: inline-grid; place-items: center;
+         background: var(--primary-soft); color: var(--primary); font-size: .95rem; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+@media (max-width: 760px) {
+    .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    .grid-3, .grid-5 { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------------------------------------------------------------- النماذج */
+label { display: block; margin-bottom: 6px; font-weight: 700; font-size: .88rem; color: var(--text); }
+input, select, textarea {
+    width: 100%; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 11px;
+    font-size: 1rem; margin-bottom: 12px; background: var(--input); color: var(--text);
+    transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
+input[type=checkbox] { accent-color: var(--primary); }
+input[type=file] { padding: 8px; }
+
+/* ---------------------------------------------------------------- الأزرار */
+.btn {
+    background: var(--primary); color: #fff; border: none; padding: 11px 18px; border-radius: 11px;
+    font-size: .95rem; font-weight: 800; cursor: pointer; transition: transform .12s, filter .15s, box-shadow .15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
+    box-shadow: 0 6px 16px -8px var(--primary);
+}
+[data-theme="night"] .btn { color: #1c1917; }
+.btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn-success { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+.btn-accent { background: var(--accent); box-shadow: 0 6px 16px -8px var(--accent); }
+[data-theme="night"] .btn-accent { color: #1c1917; }
+.btn-danger { background: #b91c1c; color: #fff !important; box-shadow: 0 6px 16px -8px #b91c1c; }
+.btn-warning { background: #d97706; color: #fff !important; box-shadow: 0 6px 16px -8px #d97706; }
+.btn-ghost { background: var(--card); color: var(--primary); border: 1.5px solid var(--border); box-shadow: none; }
+[data-theme="night"] .btn-ghost { color: var(--primary); }
+.btn-ghost:hover { background: var(--primary-soft); }
+.btn-sm { padding: 6px 11px; font-size: .8rem; border-radius: 9px; }
+.btn-lg { padding: 15px 22px; font-size: 1.1rem; border-radius: 13px; }
+.btn-block { width: 100%; }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.between { justify-content: space-between; }
+
+/* ---------------------------------------------------------------- التنبيهات */
+.alert { padding: 13px 15px; border-radius: 12px; margin-bottom: 14px; font-weight: 600; border: 1px solid; }
+.alert-success { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+.alert-error { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-bd); }
+.alert-info { background: var(--primary-soft); color: var(--primary-ink); border-color: var(--border); }
+[data-theme="night"] .alert-info { color: var(--primary); }
+.alert-warn { background: var(--late-bg); color: var(--late-fg); border-color: var(--late-bd); }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: .87rem; }
+.hint {
+    background: var(--accent-soft); border: 1px dashed var(--border); border-radius: 12px;
+    padding: 11px 13px; font-size: .87rem; color: var(--text); line-height: 1.8;
+}
+
+/* ---------------------------------------------------------------- قائمة أسماء الطالب */
+.student-list { max-height: 290px; overflow-y: auto; border: 1.5px solid var(--border); border-radius: 13px; margin-bottom: 14px; background: var(--input); }
+.student-item { padding: 14px 15px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 1.02rem; transition: background .12s; }
+.student-item:last-child { border-bottom: none; }
+.student-item:hover { background: var(--primary-soft); }
+.student-item.selected { background: var(--primary-soft); border-right: 5px solid var(--primary); font-weight: 800; color: var(--primary-ink); }
+[data-theme="night"] .student-item.selected { color: var(--primary); }
+
+/* ---------------------------------------------------------------- الجداول */
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; font-size: .93rem; }
+th { background: var(--primary-soft); color: var(--primary-ink); position: sticky; top: 0; z-index: 1; font-weight: 800; }
+[data-theme="night"] th { color: var(--primary); }
+tbody tr:hover td { background: color-mix(in srgb, var(--primary-soft) 45%, transparent); }
+.table-wrap { overflow: auto; max-height: 470px; border-radius: 13px; border: 1px solid var(--line); }
+
+/* ---------------------------------------------------------------- الشارات والحالات */
+.badge { display: inline-block; padding: 4px 11px; border-radius: 20px; font-size: .78rem; font-weight: 800; border: 1px solid transparent; }
+.b-present { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+.b-late { background: var(--late-bg); color: var(--late-fg); border-color: var(--late-bd); }
+.b-excused { background: var(--exc-bg); color: var(--exc-fg); border-color: var(--exc-bd); }
+.b-absent { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-bd); }
+.b-open { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+.b-open::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+                  background: currentColor; margin-left: 6px; animation: pulse 1.4s infinite; }
+.b-closed { background: var(--line); color: var(--muted); }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.status-select { width: auto; margin: 0; padding: 6px 9px; font-size: .84rem; border-radius: 9px; font-weight: 700; }
+.status-select.s-present { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+.status-select.s-late { background: var(--late-bg); color: var(--late-fg); border-color: var(--late-bd); }
+.status-select.s-excused { background: var(--exc-bg); color: var(--exc-fg); border-color: var(--exc-bd); }
+.status-select.s-absent { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-bd); }
+
+/* ---------------------------------------------------------------- التبويبات */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; background: var(--card);
+        padding: 6px; border-radius: 15px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.tab { padding: 10px 15px; border-radius: 11px; cursor: pointer; font-weight: 800; color: var(--muted);
+       display: inline-flex; align-items: center; gap: 7px; transition: background .15s, color .15s; flex: 1; justify-content: center; white-space: nowrap; }
+.tab:hover { background: var(--primary-soft); color: var(--primary); }
+.tab.active { background: var(--header); color: #fff; box-shadow: 0 6px 16px -8px var(--primary); }
+
+/* ---------------------------------------------------------------- الإحصاءات */
+.stat { border-radius: 14px; padding: 13px 10px; text-align: center; border: 1px solid var(--line); background: var(--card); position: relative; overflow: hidden; }
+.stat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--border); }
+.stat .v { font-size: 1.75rem; font-weight: 900; line-height: 1.1; }
+.stat .k { font-size: .8rem; color: var(--muted); font-weight: 700; margin-top: 3px; }
+.stat.s-present::before { background: var(--ok-fg); }   .stat.s-present .v { color: var(--ok-fg); }
+.stat.s-late::before { background: #d97706; }           .stat.s-late .v { color: var(--late-fg); }
+.stat.s-excused::before { background: #9333ea; }        .stat.s-excused .v { color: var(--exc-fg); }
+.stat.s-absent::before { background: #dc2626; }         .stat.s-absent .v { color: var(--bad-fg); }
+.stat.s-total::before { background: var(--primary); }   .stat.s-total .v { color: var(--primary); }
+.stat.s-blocked::before { background: var(--muted); }   .stat.s-blocked .v { color: var(--muted); }
+
+.pin-box {
+    background: var(--hero); color: #fff; border-radius: 18px; padding: 18px; text-align: center; align-self: start;
+    box-shadow: 0 18px 40px -18px var(--primary); position: relative; overflow: hidden;
+}
+.pin-box::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+    background: rgba(255,255,255,.08); top: -90px; left: -70px; }
+.pin-box .muted { color: rgba(255,255,255,.8); }
+.pin-number { font-size: 3rem; font-weight: 900; letter-spacing: 12px; color: var(--pin); direction: ltr;
+              text-shadow: 0 0 24px var(--glow); position: relative; z-index: 1; }
+.progress { height: 7px; background: rgba(255,255,255,.2); border-radius: 6px; overflow: hidden; margin-top: 10px; position: relative; z-index: 1; }
+.progress > div { height: 100%; background: var(--pin); transition: width 1s linear; border-radius: 6px; }
+
+.link-box {
+    direction: ltr; display: inline-block; background: var(--card); padding: 6px 13px; border-radius: 10px;
+    border: 1.5px dashed var(--accent); font-weight: 800; color: var(--accent-dark); font-size: 1.05rem;
+}
+[data-theme="night"] .link-box { color: var(--accent); }
+.banner-link { background: var(--accent-soft); border-color: var(--border); }
+
+/* ---------------------------------------------------------------- عناصر متفرقة */
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-soft); border: 1px solid var(--border);
+        border-radius: 22px; padding: 5px 6px 5px 13px; margin: 0 0 8px 6px; font-size: .9rem; font-weight: 700; color: var(--primary-ink); }
+[data-theme="night"] .chip { color: var(--text); }
+.chip button { border: none; background: var(--bad-bg); color: var(--bad-fg); border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-weight: 900; }
+.chip .cnt { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.timer { font-weight: 900; color: #dc2626; direction: ltr; display: inline-block; }
+[data-theme="night"] .timer { color: #f87171; }
+.toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--primary-ink); color: #fff;
+    padding: 12px 20px; border-radius: 12px; font-weight: 700; z-index: 99; box-shadow: 0 12px 30px rgba(0,0,0,.3);
+    border-right: 5px solid var(--accent);
+}
+[data-theme="night"] .toast { background: #000; }
+hr.sep { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.version { font-size: .74rem; opacity: .75; }
+.modal-back { position: fixed; inset: 0; background: rgba(20,12,8,.5); backdrop-filter: blur(3px);
+              display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal { background: var(--card); border-radius: 18px; padding: 22px; width: min(470px, 100%);
+         box-shadow: 0 30px 70px rgba(0,0,0,.35); border-top: 5px solid var(--accent); }
+td input[type=checkbox], th input[type=checkbox] { width: 18px; height: 18px; margin: 0; }
+.danger-card { border-color: var(--bad-bd); border-top: 4px solid #dc2626; }
+.danger-card h3 { color: var(--bad-fg); }
+
+/* ---------------------------------------------------------------- صفحة الطالب */
+.hero {
+    background: var(--hero); color: #fff; padding: 26px 20px 70px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.08); }
+.hero::before { width: 260px; height: 260px; top: -120px; right: -80px; }
+.hero::after { width: 180px; height: 180px; bottom: -90px; left: -40px; }
+.hero .logo { margin: 0 auto 10px; width: 56px; height: 56px; border-radius: 16px; position: relative; z-index: 1; }
+.hero .logo svg { width: 30px; height: 30px; }
+.hero h1 { margin: 0; font-size: 1.45rem; font-weight: 900; position: relative; z-index: 1; }
+.hero .sub { opacity: .88; margin-top: 4px; position: relative; z-index: 1; }
+.lift { margin-top: -50px; position: relative; z-index: 2; }
+.lecture-card { background: var(--primary-soft); border-radius: 13px; padding: 13px 15px; margin-bottom: 14px; line-height: 1.9; border: 1px solid var(--border); }
+.lecture-card .t { font-weight: 900; font-size: 1.08rem; color: var(--primary-ink); }
+[data-theme="night"] .lecture-card .t { color: var(--primary); }
+.lecture-card .m { color: var(--muted); font-size: .9rem; }
+.step-label { display: flex; align-items: center; gap: 8px; }
+.step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-grid; place-items: center; font-size: .8rem; font-weight: 900; }
+[data-theme="night"] .step-num { color: #1c1917; }
+.pin-input { font-size: 1.8rem !important; text-align: center; letter-spacing: 12px; direction: ltr; font-weight: 900; padding: 14px !important; }
+.pin-input::placeholder { letter-spacing: normal; font-size: 1rem; font-weight: 600; }
+.me-card { background: var(--ok-bg); border: 1.5px solid var(--ok-bd); color: var(--ok-fg); border-radius: 14px; padding: 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+.me-card .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--ok-fg); color: var(--ok-bg); display: grid; place-items: center; font-weight: 900; font-size: 1.3rem; flex-shrink: 0; }
+.me-card .n { font-size: 1.2rem; font-weight: 900; }
+.success-big { text-align: center; padding: 26px 10px; }
+.success-big .icon { width: 86px; height: 86px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 2.6rem; font-weight: 900; background: var(--ok-bg); color: var(--ok-fg); box-shadow: 0 0 0 10px color-mix(in srgb, var(--ok-bg) 50%, transparent); animation: pop .4s ease; }
+@keyframes pop { 0% { transform: scale(.4); opacity: 0; } 80% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+.waiting { text-align: center; padding: 22px 8px; }
+.waiting .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; background: var(--accent); margin: 0 4px; animation: bounce 1.2s infinite; }
+.waiting .dot:nth-child(2) { animation-delay: .15s; } .waiting .dot:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 0%, 80%, 100% { transform: scale(.5); opacity: .4; } 40% { transform: scale(1); opacity: 1; } }
+
+/* ---------------------------------------------------------------- اختيار الثيم */
+.theme-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 760px) { .theme-grid { grid-template-columns: repeat(2, 1fr); } }
+.theme-opt { border: 2px solid var(--line); border-radius: 14px; padding: 8px; cursor: pointer; text-align: center; font-weight: 800; font-size: .86rem; background: var(--card); color: var(--text); transition: transform .12s; }
+.theme-opt:hover { transform: translateY(-2px); }
+.theme-opt.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.theme-opt .sw { height: 48px; border-radius: 10px; margin-bottom: 7px; position: relative; overflow: hidden; }
+.theme-opt .sw i { position: absolute; bottom: 7px; left: 7px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; }
+
+/* منع تحويل الحرف x بين الأرقام إلى علامة × */
+.pin-number, .link-box, input, .timer, [dir=ltr] { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+html { accent-color: var(--primary); }
+[data-theme="night"] { color-scheme: dark; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+</style>
+</head>
+<body>
+<div class="hero">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M8.5 13.5l2.5 2.5 5-5"/></svg></div>
+    <h1>تسجيل الحضور</h1>
+    <div class="sub" id="instName">سجّل حضورك من داخل القاعة فقط</div>
+</div>
+
+<div class="container narrow lift">
+    <div id="loadingCard" class="card">
+        <div class="waiting"><div><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="muted" id="loadingText" style="margin-top:12px;">جارٍ التحميل...</div></div>
+    </div>
+
+    <div id="waitingCard" class="card hidden">
+        <div class="waiting">
+            <h3 style="justify-content:center; margin:6px 0;">لا توجد محاضرة مفتوحة الآن</h3>
+            <div class="muted">انتظر حتى يفتح الأستاذ التسجيل، ثم امسح رمز QR الظاهر على الشاشة.</div>
+            <button class="btn btn-ghost" style="margin-top:14px;" onclick="load()">↻ تحديث</button>
+        </div>
+    </div>
+
+    <div id="checkinCard" class="card card-accent hidden">
+        <div class="lecture-card" id="lectureBanner"></div>
+        <div id="closeTimer" class="muted hidden" style="margin:-4px 0 12px;">⏳ يُغلق التسجيل خلال <span class="timer" id="closeIn"></span></div>
+        <div id="msg" class="alert hidden"></div>
+
+        <div id="boundBox" class="hidden">
+            <div class="me-card">
+                <div class="avatar" id="boundAvatar"></div>
+                <div><div style="font-size:.85rem; font-weight:700;">هذا الهاتف مسجّل باسم</div><div class="n" id="boundName"></div></div>
+            </div>
+        </div>
+        <div id="boundOther" class="alert alert-warn hidden"></div>
+
+        <div id="pickBox">
+            <label for="search" class="step-label"><span class="step-num">1</span> ابحث عن اسمك واضغط عليه</label>
+            <input type="search" id="search" placeholder="🔍  اكتب جزءاً من اسمك..." autocomplete="off">
+            <div id="list" class="student-list"></div>
+            <div id="bindNote" class="hint hidden" style="margin:-4px 0 14px;">
+                🔒 سيُربط هذا الهاتف باسمك عند أول تسجيل، ولن يمكن استخدامه بعد ذلك لتسجيل أي طالب آخر، ولن يُقبل اسمك من أي هاتف آخر.
+            </div>
+        </div>
+
+        <div id="qrOkBox" class="alert alert-success hidden">✓ تم التحقق من رمز القاعة.</div>
+        <div id="pinBox" class="hidden">
+            <label for="pin" class="step-label"><span class="step-num" id="pinNum">2</span> اكتب الرقم الظاهر على شاشة القاعة</label>
+            <input type="text" id="pin" class="pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]*"
+                   placeholder="رمز من 4 أرقام" autocomplete="off">
+        </div>
+        <div id="geoNote" class="hint hidden" style="margin-bottom:14px;">📍 سيطلب المتصفح معرفة موقعك للتأكد من وجودك في القاعة — اضغط "سماح".</div>
+
+        <button id="submitBtn" class="btn btn-success btn-block btn-lg">تسجيل الحضور ✓</button>
+    </div>
+
+    <div id="doneCard" class="card hidden">
+        <div class="success-big">
+            <div class="icon" id="doneIcon">✓</div>
+            <h2 style="margin-top:18px;" id="doneTitle">تم تسجيل حضورك</h2>
+            <div id="doneText" style="font-size:1.1rem; font-weight:700;"></div>
+            <p class="muted">يمكنك إغلاق هذه الصفحة الآن.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const qrToken = params.get("t") || "";
+    let S = null, selectedId = null, closeIn = null, polls = 0;
+
+    function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+    // صفحة الدخول الثابتة: تتصل بحاسوب الأستاذ عبر رابط النفق (s=xxxx.trycloudflare.com)
+    const ENTRY = true;
+    let API = "";
+    if (ENTRY) {
+        let host = (params.get("s") || "").toLowerCase();
+        if (/^[a-z0-9-]+\.trycloudflare\.com$/.test(host)) store("att_api", host);
+        else host = store("att_api") || "";
+        API = host ? "https://" + host : "";
+    }
+    if (qrToken || ENTRY) history.replaceState(null, "", location.pathname + (ENTRY && API ? "?s=" + API.replace("https://", "") : ""));
+    function show(id) { $(id).classList.remove("hidden"); }
+    function hide(id) { $(id).classList.add("hidden"); }
+    function showMsg(type, text) { const m = $("msg"); m.className = "alert " + (type === "ok" ? "alert-success" : "alert-error"); m.textContent = text; }
+    function fmt(sec) { const m = Math.floor(sec / 60), s = sec % 60; return m + ":" + String(s).padStart(2, "0"); }
+    const norm = s => (s || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+
+    // طلب مع مهلة: على بيانات الهاتف الضعيفة لا تبقى الصفحة معلّقة على "جارٍ التحميل" (يعمل على Safari القديم أيضاً)
+    function fetchJSON(url, opts, ms) {
+        opts = opts || {};
+        let ctrl = null;
+        try { if (typeof AbortController !== "undefined") { ctrl = new AbortController(); opts.signal = ctrl.signal; } } catch (e) {}
+        return new Promise(function (resolve, reject) {
+            const timer = setTimeout(function () { try { if (ctrl) ctrl.abort(); } catch (e) {} reject(new Error("timeout")); }, ms || 15000);
+            fetch(url, opts).then(function (r) { return r.json(); })
+                .then(function (d) { clearTimeout(timer); resolve(d); }, function (e) { clearTimeout(timer); reject(e); });
+        });
+    }
+
+    async function load() {
+        ["waitingCard", "checkinCard", "doneCard"].forEach(hide); show("loadingCard");
+        if (ENTRY && !API) {
+            hide("loadingCard"); show("waitingCard");
+            $("waitingCard").querySelector("h3").textContent = "امسح رمز QR من شاشة القاعة";
+            $("waitingCard").querySelector(".muted").textContent = "افتح كاميرا هاتفك ووجّهها إلى الرمز الظاهر على شاشة الأستاذ.";
+            return;
+        }
+        const url = API + "/api/bootstrap" + (qrToken ? "?t=" + encodeURIComponent(qrToken) : "");
+        S = null;
+        for (let attempt = 1; attempt <= 3 && !S; attempt++) {
+            $("loadingText").textContent = attempt === 1 ? "جارٍ التحميل..." : "الاتصال بطيء... محاولة " + attempt + " من 3";
+            try {
+                S = await fetchJSON(url, { cache: "no-store", credentials: ENTRY ? "omit" : "same-origin",
+                                           headers: { "X-Device-Token": store("att_device") || "" } }, 15000);
+            } catch (e) {
+                if (attempt < 3) await new Promise(function (r) { setTimeout(r, 1500); });
+            }
+        }
+        if (!S) {
+            hide("loadingCard"); show("waitingCard");
+            $("waitingCard").querySelector("h3").textContent = "تعذر الاتصال بالمنصة";
+            $("waitingCard").querySelector(".muted").textContent =
+                ENTRY ? "تأكد أن بيانات الهاتف تعمل، ثم امسح رمز QR من شاشة القاعة من جديد (قد يكون رابط المحاضرة تغيّر)."
+                      : "تأكد أن بيانات الهاتف (أو الواي فاي) تعمل، ثم اضغط تحديث. إذا كان الرابط يبدأ بـ 192.168 فهو يعمل فقط على واي فاي القاعة.";
+            return;
+        }
+        $("waitingCard").querySelector("h3").textContent = "لا توجد محاضرة مفتوحة الآن";
+        hide("loadingCard");
+        if (S.device_token) store("att_device", S.device_token);
+        if (S.institution) $("instName").textContent = S.institution;
+        if (!S.active) {
+            $("waitingCard").querySelector(".muted").textContent = "انتظر حتى يفتح الأستاذ التسجيل، ثم امسح رمز QR الظاهر على الشاشة.";
+            show("waitingCard");
+            if (polls++ < 6) setTimeout(load, 30000);       // تحديث خفيف: كل 30 ثانية لثلاث دقائق
+            return;
+        }
+        const L = S.lecture;
+        if (S.done || store("att_done_" + L.id)) {
+            const info = store("att_done_" + L.id);
+            showDone(info ? info.split("|")[1] : (S.name || ""), info ? info.split("|")[0] : "present");
+            return;
+        }
+        show("checkinCard");
+        $("lectureBanner").innerHTML = "";
+        const t = document.createElement("div"); t.className = "t"; t.textContent = L.title + (L.subject ? " — " + L.subject : "");
+        const m = document.createElement("div"); m.className = "m"; m.textContent = "📅 " + L.date + "   ·   " + L.department + " — " + L.section;
+        $("lectureBanner").append(t, m);
+        closeIn = L.closes_in;
+
+        const bound = S.bound && S.binding;
+        let disable = false;
+        if (bound && S.in_lecture) {
+            selectedId = S.student_id;
+            $("boundName").textContent = S.name; $("boundAvatar").textContent = (S.name || "?").trim().charAt(0);
+            show("boundBox"); hide("pickBox"); hide("boundOther");
+        } else if (bound) {
+            hide("boundBox"); hide("pickBox");
+            $("boundOther").textContent = "هذا الهاتف مسجّل باسم (" + S.name + ")، وهذا الاسم ليس ضمن شعبة المحاضرة المفتوحة الآن. إذا كان هناك خطأ راجع الأستاذ.";
+            show("boundOther"); disable = true;
+        } else {
+            hide("boundBox"); hide("boundOther"); show("pickBox");
+            $("bindNote").classList.toggle("hidden", !S.binding);
+            renderList();
+        }
+        $("pinNum").textContent = bound ? "✓" : "2";
+        S.qr_ok ? (show("qrOkBox"), hide("pinBox")) : (hide("qrOkBox"), show("pinBox"));
+        $("geoNote").classList.toggle("hidden", !S.geo);
+        $("pin").disabled = $("submitBtn").disabled = disable;
+    }
+
+    function renderList() {
+        const q = norm($("search").value.trim());
+        const box = $("list"); box.innerHTML = "";
+        const found = (S.students || []).filter(s => norm(s.full_name).includes(q));
+        if (!found.length) {
+            const d = document.createElement("div"); d.className = "student-item muted"; d.style.cursor = "default";
+            d.textContent = q ? "لا يوجد اسم مطابق. تأكد من الكتابة أو راجع الأستاذ." : "لا توجد أسماء.";
+            box.appendChild(d); return;
+        }
+        found.forEach(s => {
+            const d = document.createElement("div");
+            d.className = "student-item" + (s.id === selectedId ? " selected" : "");
+            d.textContent = s.full_name;
+            d.onclick = () => { selectedId = s.id; renderList(); };
+            box.appendChild(d);
+        });
+    }
+
+    function showDone(info, status) {
+        ["loadingCard", "waitingCard", "checkinCard"].forEach(hide); show("doneCard");
+        $("doneText").textContent = info || "";
+        const late = status === "late";
+        $("doneTitle").textContent = late ? "تم تسجيل حضورك (متأخر)" : "تم تسجيل حضورك";
+        const icon = $("doneIcon");
+        icon.style.background = late ? "var(--late-bg)" : "var(--ok-bg)";
+        icon.style.color = late ? "var(--late-fg)" : "var(--ok-fg)";
+        icon.textContent = late ? "⏱" : "✓";
+    }
+
+    // بصمة خفيفة لخصائص الجهاز (للتنبيه فقط: تكشف تسجيل اسمين من الهاتف نفسه بمتصفحين)
+    function deviceFingerprint() {
+        let gpu = "";
+        try {
+            const c = document.createElement("canvas").getContext("webgl");
+            const ext = c && c.getExtension("WEBGL_debug_renderer_info");
+            gpu = ext ? c.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "";
+        } catch (e) {}
+        const parts = [screen.width, screen.height, screen.colorDepth, window.devicePixelRatio,
+            Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.hardwareConcurrency || "",
+            navigator.deviceMemory || "", navigator.maxTouchPoints || 0, navigator.platform || "", gpu].join("|");
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < parts.length; i++) {
+            const ch = parts.charCodeAt(i);
+            h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+
+    function getLocation() {
+        return new Promise(resolve => {
+            if (!navigator.geolocation) return resolve(null);
+            navigator.geolocation.getCurrentPosition(
+                p => resolve({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }),
+                () => resolve(null), { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+        });
+    }
+
+    setInterval(() => {
+        if (closeIn === null || closeIn === undefined || $("checkinCard").classList.contains("hidden")) { hide("closeTimer"); return; }
+        show("closeTimer"); $("closeIn").textContent = fmt(Math.max(closeIn, 0));
+        if (closeIn > 0) closeIn--;
+    }, 1000);
+
+    async function submit() {
+        if (!S || !S.active) return;
+        if (!selectedId) { showMsg("err", "اضغط على اسمك من القائمة أولاً."); return; }
+        const pin = $("pin").value.trim().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+        if (!S.qr_ok && !/^\d{4}$/.test(pin)) { showMsg("err", "اكتب الرقم المكوّن من 4 أرقام الظاهر على شاشة القاعة."); return; }
+        if (S.binding && !S.bound) {
+            const chosen = (S.students || []).find(s => s.id === selectedId);
+            if (!confirm("سيُربط هذا الهاتف نهائياً باسم:\n" + (chosen ? chosen.full_name : "") +
+                         "\n\nولن يمكن استخدامه لتسجيل أي طالب آخر. هل هذا اسمك؟")) return;
+        }
+        const btn = $("submitBtn");
+        btn.disabled = true; btn.textContent = "جارٍ التسجيل...";
+        const body = { lecture_id: S.lecture.id, student_id: selectedId, pin, t: qrToken,
+                       device_token: store("att_device") || "", fp: deviceFingerprint() };
+        if (S.geo) {
+            btn.textContent = "جارٍ تحديد الموقع...";
+            const loc = await getLocation();
+            if (loc) Object.assign(body, loc);
+        }
+        try {
+            const data = await fetchJSON(API + "/api/checkin", {
+                method: "POST", credentials: ENTRY ? "omit" : "same-origin",
+                headers: { "Content-Type": "application/json", "X-Device-Token": store("att_device") || "" },
+                body: JSON.stringify(body)
+            }, 20000);
+            if (data.success) {
+                const info = data.name + " — الساعة " + data.time;
+                store("att_done_" + S.lecture.id, data.status + "|" + info);
+                showDone(info, data.status);
+            } else {
+                showMsg("err", data.message);
+                $("pin").value = "";
+                if (data.code === "need_pin") { S.qr_ok = false; hide("qrOkBox"); show("pinBox"); }
+                if (["reload", "closed", "bound_device"].includes(data.code)) setTimeout(load, 1500);
+            }
+        } catch (e) {
+            showMsg("err", "الاتصال بطيء أو مقطوع. تأكد من بيانات الهاتف واضغط تسجيل الحضور مرة أخرى.");
+        }
+        btn.disabled = false; btn.textContent = "تسجيل الحضور ✓";
+    }
+
+    $("search").addEventListener("input", renderList);
+    $("submitBtn").addEventListener("click", submit);
+    $("pin").addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+    load();
+</script>
+</body>
+</html>
