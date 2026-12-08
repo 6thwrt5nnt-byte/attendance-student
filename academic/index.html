@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة الإدارة الأكاديمية الذكية</title>
+<meta name="claude:search" content="منصة عربية لإدارة الأقسام والشعب والطلبة والمواد، تسجّل الحضور والدرجات بنظام بولونيا وتنبّه للطلبة المعرّضين للخطر. ترتبط تلقائياً بمنصة الحضور الإلكتروني لسحب نتائج الحضور وإرسال قوائم الطلبة. واجهة خضراء وذهبية بتبويبات وجداول.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مكتب تسجيل جامعي هادئ ودقيق. IDEA: سجلّ أكاديمي مجلّد. PICTURE: الجداول نفسها.
+   COLOUR: أخضر زيتوني عميق + ذهبي، أحمر للخطر. TYPE: Tajawal. LAYOUT: شريط تبويبات ثم محتوى بعرض 1240 */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#11160f);--card:light-dark(#fff,#1a2118);--ink:light-dark(#1d2a22,#e8ece4);--mute:light-dark(#66736b,#9aa79d);
+--pri:light-dark(#0f4d3a,#4fb38a);--pri2:light-dark(#e3efe8,#20352a);--gold:light-dark(#b38b1d,#d9b44a);--gold2:light-dark(#f7efd6,#3a321a);--red:light-dark(#b3261e,#ef6b62);--red2:light-dark(#fbe5e3,#3b1c1a);--line:light-dark(#e2ded3,#2c3629);--warn:light-dark(#a15c00,#f0a64b);--warn2:light-dark(#fdeed9,#3a2b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.noprint,header,nav{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #999}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--pri);color:#fff;padding:18px max(4vw,16px) 0}
+header .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{width:46px;height:46px;flex:none}
+header h1{font-size:clamp(20px,3vw,28px);margin:0;line-height:1.2;font-weight:800}
+header .sub{opacity:.85;font-size:14px}
+#syncBadge{margin-inline-start:auto;background:rgba(255,255,255,.14);border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:14px auto 0;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;opacity:.8;font-weight:500}
+nav a.on{background:var(--bg);color:var(--pri);opacity:1;font-weight:700}
+main{max-width:1240px;margin:auto;padding:22px max(4vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2{font-size:22px;margin:0 0 12px;line-height:1.3}h3{font-size:18px;margin:0 0 10px}
+.muted{color:var(--mute);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.g2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+label{display:block;font-size:14px;color:var(--mute);margin:6px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;min-height:44px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.f{flex:1 1 180px}
+.btn{border:0;background:var(--pri);color:#fff;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:700;white-space:nowrap}
+.btn.g{background:var(--pri2);color:var(--pri)}.btn.gold{background:var(--gold);color:#fff}.btn.r{background:var(--red2);color:var(--red)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-size:clamp(28px,4vw,38px);line-height:1.1;color:var(--pri)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap;background:var(--card)}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:hover td{background:color-mix(in srgb,var(--pri2) 45%,transparent)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.ok{background:var(--pri2);color:var(--pri)}.w{background:var(--warn2);color:var(--warn)}.bad{background:var(--red2);color:var(--red)}.gd{background:var(--gold2);color:var(--gold)}
+.st{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);cursor:pointer;font-weight:800;background:var(--bg)}
+.st.p{background:var(--pri2);color:var(--pri)}.st.a{background:var(--red2);color:var(--red)}.st.l{background:var(--gold2);color:var(--gold)}.st.e{background:var(--warn2);color:var(--warn)}
+.gi{width:74px;min-height:38px;padding:6px;text-align:center}
+.empty{text-align:center;padding:34px 10px;color:var(--mute)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+#toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;opacity:0;transform:translateY(20px);transition:.25s;pointer-events:none;z-index:50}
+#toast.on{opacity:1;transform:none}
+dialog{border:0;border-radius:16px;padding:22px;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.log{font-size:13px;max-height:220px;overflow:auto;background:var(--bg);border-radius:10px;padding:10px;white-space:pre-wrap}
+.sticky{position:sticky;inset-inline-start:0;background:var(--card);z-index:1}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px}nav a{padding:9px 12px}}
+</style>
+<header class="noprint">
+  <div class="top">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="34" rx="5" fill="#d9b44a"/><rect x="8" y="5" width="32" height="34" rx="4" fill="#fff"/><path d="M14 15h20M14 21h20M14 27h12" stroke="#0f4d3a" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="32" r="8" fill="#0f4d3a" stroke="#fff" stroke-width="2"/><path d="m30.5 32 2.5 2.5 4.5-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+    <div><h1>منصة الإدارة الأكاديمية الذكية</h1><div class="sub" id="instLine">—</div></div>
+    <div id="syncBadge">الربط: غير مُعدّ</div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"><div class="empty">جارٍ التحميل…</div></main>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+
+<script>
+{
+// ============================================================ البيانات
+const KEY = "mamoun_academic_v1";
+const STAGES = ["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة"];
+const ST = {present:["ح","p","حاضر"], late:["ت","l","متأخر"], excused:["م","e","مجاز"], absent:["غ","a","غائب"]};
+const CYCLE = ["present","absent","late","excused"];
+const DEF_BANDS = [
+  {min:90,code:"A",name:"امتياز"},{min:80,code:"B",name:"جيد جداً"},{min:70,code:"C",name:"جيد"},
+  {min:60,code:"D",name:"متوسط"},{min:50,code:"E",name:"مقبول"},{min:45,code:"FX",name:"راسب (قيد المعالجة)"},{min:0,code:"F",name:"راسب"}];
+const DEF_COMPS = () => [
+  {key:"att",name:"الحضور",max:5,auto:"attendance"},{key:"quiz",name:"الامتحانات القصيرة",max:10},
+  {key:"mid",name:"الامتحان الفصلي",max:20},{key:"hw",name:"الواجبات والتقارير",max:15},{key:"final",name:"الامتحان النهائي",max:50}];
+const blank = () => ({v:1, settings:{institution:"جامعة المأمون", year:"2026-2027", semester:"الفصل الأول",
+  warnPct:10, failPct:15, minSessions:3, excusedCounts:false, bands:DEF_BANDS},
+  departments:[], sections:[], students:[], subjects:[], sessions:[], grades:{},
+  sync:{url:"https://att.baqer-att.com", key:"", auto:true, since:"", lastPull:"", lastPush:"", assign:{}, pending:[], log:[]}});
+let D;
+try { D = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch(e) { D = blank(); }
+D = Object.assign(blank(), D); D.sync = Object.assign(blank().sync, D.sync); D.settings = Object.assign(blank().settings, D.settings);
+let saveWarned = false;
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(D)); } catch(e){ if(!saveWarned){ toast("تعذّر الحفظ في المتصفح. خذ نسخة احتياطية فوراً."); saveWarned=true; } } }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const $ = id => document.getElementById(id);
+const h = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const stamp = () => today()+" "+new Date().toTimeString().slice(0,5);
+const clean = s => String(s||"").replace(/\s+/g," ").trim();
+function toast(t){ const e=$("toast"); e.textContent=t; e.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("on"),3200); }
+const dep = id => D.departments.find(x=>x.id===id);
+const sec = id => D.sections.find(x=>x.id===id);
+const sub = id => D.subjects.find(x=>x.id===id);
+const secLabel = s => s ? `${dep(s.deptId)?.name||"؟"} / المرحلة ${STAGES[s.stage-1]||s.stage} / ${s.name}` : "—";
+const groupLabel = s => `${dep(s.deptId)?.name||""} - المرحلة ${STAGES[s.stage-1]||s.stage}`;   // اسم «القسم» في منصة الحضور
+const studentsOf = sid => D.students.filter(s=>s.sectionId===sid).sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+const sectionsForSubject = sj => D.sections.filter(s=>s.deptId===sj.deptId && s.stage===sj.stage && (!sj.sectionIds?.length || sj.sectionIds.includes(s.id)));
+const subjectsForSection = s => D.subjects.filter(sj=>sectionsForSubject(sj).some(x=>x.id===s.id));
+
+// ============================================================ تطبيع الأسماء العربية والمطابقة الذكية
+function norm(s){ return clean(String(s).replace(/[ً-ْٰـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^؀-ۿa-zA-Z0-9 ]/g," ")).toLowerCase(); }
+function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
+const ratio = (a,b) => 1 - lev(a,b)/Math.max(a.length,b.length,1);
+function similarity(a,b){ a=norm(a); b=norm(b); if(!a||!b) return 0; if(a===b) return 1;
+  const ta=a.split(" "), tb=b.split(" "), k=Math.min(ta.length,tb.length,3);
+  return Math.max(ratio(a,b), k>=2 ? ratio(ta.slice(0,k).join(" "), tb.slice(0,k).join(" "))*0.97 : 0); }
+function bestMatch(name, list){ let best=null, score=0; for(const s of list){ const v=similarity(name,s.name); if(v>score){score=v;best=s;} } return {s:best, score}; }
+
+// ============================================================ الحساب
+function attStats(subjectId, studentId, sectionId){
+  const ss = D.sessions.filter(x=>x.subjectId===subjectId && x.sectionId===sectionId);
+  let p=0,a=0,l=0,e=0;
+  for(const x of ss){ const v=x.records[studentId]||"absent"; if(v==="present")p++; else if(v==="late")l++; else if(v==="excused")e++; else a++; }
+  const n = ss.length, base = D.settings.excusedCounts ? n : n-e, miss = a + (D.settings.excusedCounts?e:0);
+  const pct = base>0 ? miss/base*100 : 0;
+  const level = !n ? "none" : n < (D.settings.minSessions??3) ? "early" : pct>=D.settings.failPct ? "fail" : pct>=D.settings.warnPct ? "warn" : "ok";
+  return {n,p,a,l,e,pct,level,rate: base>0 ? (p+l)/base : null};
+}
+function gradeRow(sj, st){
+  const g = (D.grades[sj.id]||{})[st.id]||{}; let total=0, filled=0, vals={};
+  for(const c of sj.components){
+    let v; if(c.auto==="attendance"){ const r=attStats(sj.id,st.id,st.sectionId).rate; v = r===null ? undefined : Math.round(r*c.max*10)/10; } else v = g[c.key];
+    if(v!==undefined && v!=="" && !isNaN(v)){ total+=+v; filled++; } vals[c.key]=v;
+  }
+  total = Math.round(total);   // تقريب 0.5 للأعلى
+  const band = D.settings.bands.find(b=>total>=b.min) || D.settings.bands.at(-1);
+  return {vals,total,band,complete: filled===sj.components.length};
+}
+const lvlPill = s => s.level==="fail"?`<span class="pill bad">محروم ${s.pct.toFixed(0)}%</span>`:s.level==="warn"?`<span class="pill w">إنذار ${s.pct.toFixed(0)}%</span>`:s.level==="ok"?`<span class="pill ok">${s.pct.toFixed(0)}%</span>`:s.level==="early"?`<span class="pill gd" title="لا تُصدر إنذارات قبل ${D.settings.minSessions} محاضرات">${s.pct.toFixed(0)}%</span>`:`<span class="muted">—</span>`;
+const bandPill = b => `<span class="pill ${b.min>=50?(b.min>=70?"ok":"gd"):"bad"}">${h(b.code)} · ${h(b.name)}</span>`;
+
+// ============================================================ التنقل
+const TABS = [["home","الرئيسية"],["structure","الأقسام والشعب"],["students","الطلبة"],["subjects","المواد"],["attendance","الحضور"],["grades","الدرجات"],["reports","التقارير"],["sync","الربط"],["settings","الإعدادات"]];
+let tab = (location.hash||"#home").slice(1); if(!TABS.some(t=>t[0]===tab)) tab="home";
+const ui = {sectionId:"", subjectId:"", q:"", rptStudent:""};
+function go(t){ tab=t; if(location.hash!=="#"+t) history.replaceState(null,"","#"+t); render(); }
+window.addEventListener("hashchange",()=>{ const t=location.hash.slice(1); if(TABS.some(x=>x[0]===t)){ tab=t; render(); } });
+function render(){
+  $("nav").innerHTML = TABS.map(([k,v])=>`<a href="#${k}" class="${k===tab?"on":""}">${v}</a>`).join("");
+  $("instLine").textContent = [D.settings.institution, D.settings.year, D.settings.semester].filter(Boolean).join(" · ");
+  badge();
+  $("main").innerHTML = (VIEWS[tab]||VIEWS.home)();
+  (AFTER[tab]||(()=>{}))();
+}
+function badge(){ const s=D.sync; $("syncBadge").textContent = !s.key ? "الربط: غير مُعدّ" : s.lastPull ? "آخر مزامنة: "+s.lastPull : "الربط: جاهز"; }
+
+// أدوات اختيار المجموعة
+function sectionSelect(id, val, withAll){ const opts = D.sections.map(s=>`<option value="${s.id}" ${s.id===val?"selected":""}>${h(secLabel(s))}</option>`).join("");
+  return `<select id="${id}">${withAll?`<option value="">كل الشعب</option>`:""}${opts}</select>`; }
+
+// ============================================================ الواجهات
+const VIEWS = {}, AFTER = {};
+
+VIEWS.home = () => {
+  const risks=[], fails=[];
+  for(const sj of D.subjects) for(const s of sectionsForSubject(sj)) for(const st of studentsOf(s.id)){
+    const a=attStats(sj.id,st.id,s.id); if(a.level==="warn"||a.level==="fail") risks.push({st,sj,a});
+    const g=gradeRow(sj,st); if(g.complete && g.band.min<50) fails.push({st,sj,g}); }
+  risks.sort((x,y)=>y.a.pct-x.a.pct);
+  const n=D.students.length;
+  if(!D.departments.length) return `<div class="card"><h2>أهلاً بك</h2><p>ابدأ بثلاث خطوات:</p><ol>
+    <li>أضف القسم والشعب من <a href="#structure">الأقسام والشعب</a>.</li><li>أضف أسماء الطلبة من <a href="#students">الطلبة</a> (يمكن لصق قائمة كاملة).</li>
+    <li>أضف موادك من <a href="#subjects">المواد</a>، ثم اربط المنصة بمنصة الحضور من <a href="#sync">الربط</a>.</li></ol>
+    <p class="muted">البيانات محفوظة في هذا المتصفح فقط. خذ نسخة احتياطية من الإعدادات بشكل منتظم.</p></div>`;
+  return `<div class="grid" style="margin-bottom:18px">
+    <div class="stat"><b>${n}</b>طالب</div><div class="stat"><b>${D.sections.length}</b>شعبة</div>
+    <div class="stat"><b>${D.subjects.length}</b>مادة</div><div class="stat"><b>${D.sessions.length}</b>محاضرة مسجّلة</div>
+    <div class="stat"><b style="color:var(--red)">${risks.length}</b>حالة غياب تحتاج متابعة</div></div>
+  <div class="g2"><div class="card"><h3>الطلبة المعرّضون للحرمان بالغياب</h3>${risks.length?`<div class="scroll"><table><tr><th>الطالب</th><th>المادة</th><th class="n">الغياب</th></tr>
+    ${risks.slice(0,15).map(r=>`<tr><td>${h(r.st.name)}<div class="muted">${h(sec(r.st.sectionId)?.name||"")}</div></td><td>${h(r.sj.name)}</td><td class="n">${lvlPill(r.a)}</td></tr>`).join("")}</table></div>${risks.length>15?`<p class="muted">و${risks.length-15} حالة أخرى في التقارير.</p>`:""}`:`<div class="empty">لا توجد حالات غياب مقلقة حالياً.</div>`}</div>
+  <div class="card"><h3>الراسبون في المواد المكتملة الدرجات</h3>${fails.length?`<div class="scroll"><table><tr><th>الطالب</th><th>المادة</th><th class="n">المجموع</th></tr>
+    ${fails.slice(0,15).map(r=>`<tr><td>${h(r.st.name)}</td><td>${h(r.sj.name)}</td><td class="n">${r.g.total} ${bandPill(r.g.band)}</td></tr>`).join("")}</table></div>`:`<div class="empty">لا يوجد راسبون في المواد التي اكتملت درجاتها.</div>`}</div></div>
+  <div class="card"><h3>الربط مع منصة الحضور</h3><p>${D.sync.key?`مفعّل على <b dir="ltr">${h(D.sync.url)}</b>. آخر سحب للحضور: ${h(D.sync.lastPull||"لم يتم")}.`:`غير مفعّل. فعّله من تبويب <a href="#sync">الربط</a> لتصل نتائج الحضور هنا تلقائياً.`}</p>
+  ${D.sync.pending.length?`<p><span class="pill w">${D.sync.pending.length} محاضرة تحتاج تحديد المادة</span> <a href="#sync">حدّدها الآن</a></p>`:""}
+  ${D.sync.key?`<button class="btn" data-act="pull">سحب الحضور الآن</button>`:""}</div>`;
+};
+
+VIEWS.structure = () => `<div class="g2">
+  <div class="card"><h3>الأقسام</h3><div class="row"><div class="f"><label>اسم القسم</label><input id="depName" placeholder="مثال: هندسة تقنيات الأمن السيبراني"></div><button class="btn" data-act="addDep">إضافة</button></div>
+  ${D.departments.length?`<table style="margin-top:12px">${D.departments.map(d=>`<tr><td>${h(d.name)}</td><td class="n">${D.sections.filter(s=>s.deptId===d.id).length} شعبة</td><td class="n"><button class="btn sm g" data-act="renDep" data-id="${d.id}">تعديل</button> <button class="btn sm r" data-act="delDep" data-id="${d.id}">حذف</button></td></tr>`).join("")}</table>`:`<div class="empty">لا توجد أقسام بعد.</div>`}</div>
+  <div class="card"><h3>الشعب</h3>${D.departments.length?`<div class="row"><div class="f"><label>القسم</label><select id="secDep">${D.departments.map(d=>`<option value="${d.id}">${h(d.name)}</option>`).join("")}</select></div>
+  <div class="f"><label>المرحلة</label><select id="secStage">${STAGES.map((s,i)=>`<option value="${i+1}" ${i===1?"selected":""}>${s}</option>`).join("")}</select></div>
+  <div class="f"><label>اسم الشعبة</label><input id="secName" placeholder="مثال: A"></div><button class="btn" data-act="addSec">إضافة</button></div>
+  ${D.sections.length?`<div class="scroll"><table style="margin-top:12px"><tr><th>الشعبة</th><th class="n">الطلبة</th><th></th></tr>${D.sections.map(s=>`<tr><td>${h(secLabel(s))}</td><td class="n">${studentsOf(s.id).length}</td><td class="n"><button class="btn sm g" data-act="renSec" data-id="${s.id}">تعديل</button> <button class="btn sm r" data-act="delSec" data-id="${s.id}">حذف</button></td></tr>`).join("")}</table></div>`:`<div class="empty">أضف الشعب لكل مرحلة.</div>`}`:`<div class="empty">أضف قسماً أولاً.</div>`}</div></div>`;
+
+VIEWS.students = () => {
+  if(!D.sections.length) return `<div class="card empty">أضف الأقسام والشعب أولاً من <a href="#structure">الأقسام والشعب</a>.</div>`;
+  if(!ui.sectionId || !sec(ui.sectionId)) ui.sectionId = D.sections[0].id;
+  const q = norm(ui.q), list = studentsOf(ui.sectionId).filter(s=>!q || norm(s.name).includes(q) || String(s.no).includes(q));
+  return `<div class="card"><div class="row"><div class="f"><label>الشعبة</label>${sectionSelect("stuSec", ui.sectionId)}</div>
+    <div class="f"><label>بحث</label><input id="stuQ" value="${h(ui.q)}" placeholder="اسم أو رقم"></div></div></div>
+  <div class="g2"><div class="card"><h3>طلبة الشعبة (${studentsOf(ui.sectionId).length})</h3>${list.length?`<div class="scroll"><table><tr><th>#</th><th>الاسم</th><th class="n">الرقم</th><th></th></tr>
+    ${list.map((s,i)=>`<tr><td class="n">${i+1}</td><td>${h(s.name)}</td><td class="n">${h(s.no||"")}</td><td class="n"><button class="btn sm g" data-act="editStu" data-id="${s.id}">تعديل</button> <button class="btn sm r" data-act="delStu" data-id="${s.id}">حذف</button></td></tr>`).join("")}</table></div>`:`<div class="empty">لا يوجد طلبة${q?" يطابقون البحث":""}.</div>`}</div>
+  <div class="card"><h3>إضافة طلبة</h3><p class="muted">اسم في كل سطر. لإضافة الرقم اكتبه قبل الاسم مفصولاً بفاصلة أو مسافة طويلة (Tab)، مثل: <span dir="ltr">2401, علي حسن</span>. يمكن اللصق مباشرة من Excel.</p>
+    <textarea id="bulkNames" placeholder="علي حسن محمد&#10;زينب كريم عباس"></textarea><button class="btn" style="margin-top:10px" data-act="bulkAdd">إضافة إلى الشعبة</button></div></div>`;
+};
+
+VIEWS.subjects = () => {
+  if(!D.sections.length) return `<div class="card empty">أضف الأقسام والشعب أولاً.</div>`;
+  return `<div class="card"><h3>إضافة مادة</h3><div class="row"><div class="f"><label>اسم المادة</label><input id="sjName" placeholder="مثال: شبكات الحاسوب"></div>
+    <div class="f"><label>القسم</label><select id="sjDep">${D.departments.map(d=>`<option value="${d.id}">${h(d.name)}</option>`).join("")}</select></div>
+    <div class="f" style="flex-basis:120px"><label>المرحلة</label><select id="sjStage">${STAGES.map((s,i)=>`<option value="${i+1}" ${i===1?"selected":""}>${s}</option>`).join("")}</select></div>
+    <div class="f" style="flex-basis:100px"><label>الوحدات (ECTS)</label><input id="sjUnits" type="number" min="0" step="0.5" value="5"></div>
+    <button class="btn" data-act="addSub">إضافة</button></div><p class="muted">توزيع الدرجات الافتراضي: الحضور 5 (يُحسب تلقائياً من الحضور)، القصيرة 10، الفصلي 20، الواجبات 15، النهائي 50. يمكن تعديله لكل مادة.</p></div>
+  ${D.subjects.length?D.subjects.map(sj=>{ const sum=sj.components.reduce((a,c)=>a+(+c.max||0),0);
+    return `<div class="card"><div class="row" style="align-items:center"><h3 style="margin:0;flex:1">${h(sj.name)} <span class="muted">— ${h(dep(sj.deptId)?.name||"")} / المرحلة ${STAGES[sj.stage-1]} · ${h(sj.units)} وحدات</span></h3>
+      <button class="btn sm g" data-act="renSub" data-id="${sj.id}">تعديل الاسم</button><button class="btn sm r" data-act="delSub" data-id="${sj.id}">حذف</button></div>
+      <label>الشعب التي تدرس المادة</label><div class="tabs2">${D.sections.filter(s=>s.deptId===sj.deptId&&s.stage===sj.stage).map(s=>`<button class="chip ${(!sj.sectionIds?.length||sj.sectionIds.includes(s.id))?"on":""}" data-act="togSec" data-id="${sj.id}" data-sec="${s.id}">${h(s.name)}</button>`).join("")||`<span class="muted">لا توجد شعب لهذه المرحلة.</span>`}</div>
+      <label>توزيع الدرجات <span class="pill ${sum===100?"ok":"bad"}">المجموع ${sum}</span></label>
+      <div class="scroll"><table><tr><th>المكوّن</th><th class="n">الدرجة القصوى</th><th></th></tr>${sj.components.map((c,i)=>`<tr><td><input value="${h(c.name)}" data-comp="name" data-id="${sj.id}" data-i="${i}">${c.auto?`<div class="muted">يُحسب تلقائياً من نسبة الحضور</div>`:""}</td>
+      <td class="n"><input class="gi" type="number" min="0" value="${h(c.max)}" data-comp="max" data-id="${sj.id}" data-i="${i}"></td><td class="n"><button class="btn sm r" data-act="delComp" data-id="${sj.id}" data-i="${i}">حذف</button></td></tr>`).join("")}</table></div>
+      <button class="btn sm g" style="margin-top:8px" data-act="addComp" data-id="${sj.id}">+ مكوّن</button></div>`; }).join(""):`<div class="card empty">لا توجد مواد بعد.</div>`}`;
+};
+
+function pickers(){
+  const subs = D.subjects; if(!subs.length) return null;
+  if(!sub(ui.subjectId)) ui.subjectId = subs[0].id;
+  const sj = sub(ui.subjectId), secs = sectionsForSubject(sj);
+  if(!secs.some(s=>s.id===ui.sectionId)) ui.sectionId = secs[0]?.id || "";
+  return {sj, secs, html:`<div class="card noprint"><div class="row"><div class="f"><label>المادة</label><select id="pkSub">${subs.map(s=>`<option value="${s.id}" ${s.id===sj.id?"selected":""}>${h(s.name)} — ${h(dep(s.deptId)?.name||"")} / ${STAGES[s.stage-1]}</option>`).join("")}</select></div>
+    <div class="f"><label>الشعبة</label><select id="pkSec">${secs.map(s=>`<option value="${s.id}" ${s.id===ui.sectionId?"selected":""}>${h(s.name)}</option>`).join("")}</select></div></div></div>`};
+}
+
+VIEWS.attendance = () => {
+  const p = pickers(); if(!p) return `<div class="card empty">أضف مادة أولاً من <a href="#subjects">المواد</a>.</div>`;
+  if(!ui.sectionId) return p.html + `<div class="card empty">لا توجد شعب لهذه المادة.</div>`;
+  const ss = D.sessions.filter(x=>x.subjectId===p.sj.id && x.sectionId===ui.sectionId).sort((a,b)=>(a.date+a.id).localeCompare(b.date+b.id));
+  const sts = studentsOf(ui.sectionId);
+  return p.html + `<div class="card noprint"><div class="row"><div class="f" style="flex-basis:150px"><label>تاريخ المحاضرة</label><input id="sesDate" type="date" value="${today()}"></div>
+    <div class="f"><label>العنوان (اختياري)</label><input id="sesTitle" placeholder="مثال: المحاضرة الخامسة"></div>
+    <button class="btn" data-act="addSes">محاضرة جديدة (الكل حاضر)</button><button class="btn gold" data-act="smart">حضور ذكي من قائمة ورقية</button></div>
+    <p class="muted">اضغط على خانة الحالة لتغييرها: ح حاضر ← غ غائب ← ت متأخر ← م مجاز. المحاضرات القادمة من منصة الحضور تُحدَّث تلقائياً عند المزامنة.</p></div>
+  <div class="card">${!sts.length?`<div class="empty">لا يوجد طلبة في هذه الشعبة.</div>`:!ss.length?`<div class="empty">لا توجد محاضرات مسجّلة لهذه المادة والشعبة بعد.</div>`:
+  `<div class="scroll"><table><tr><th class="sticky">الطالب</th>${ss.map(x=>`<th class="n" title="${h(x.title||"")}">${h(x.date.slice(5))}${x.source==="sync"?" 🔗":x.source==="smart"?" ✦":""}<br><button class="btn sm r noprint" style="min-height:26px;padding:0 8px" data-act="delSes" data-id="${x.id}" aria-label="حذف المحاضرة">×</button></th>`).join("")}<th class="n">غياب</th><th class="n">النسبة</th></tr>
+  ${sts.map(st=>{ const a=attStats(p.sj.id,st.id,ui.sectionId); return `<tr><td class="sticky">${h(st.name)}</td>${ss.map(x=>{ const v=x.records[st.id]||"absent";
+    return `<td class="n"><button class="st ${ST[v][1]}" data-act="cyc" data-ses="${x.id}" data-st="${st.id}" title="${ST[v][2]}">${ST[v][0]}</button></td>`; }).join("")}
+    <td class="n">${a.a}${a.e?` <span class="muted">+${a.e}م</span>`:""}</td><td class="n">${lvlPill(a)}</td></tr>`; }).join("")}</table></div>
+  <p class="muted">🔗 من منصة الحضور · ✦ حضور ذكي · الإنذار عند ${D.settings.warnPct}% والحرمان عند ${D.settings.failPct}% (من الإعدادات).</p>`}</div>`;
+};
+
+const totCells = (g,a,id) => `<td class="n" id="tot-${id}"><b>${g.total}</b></td><td class="n" id="band-${id}">${g.complete?bandPill(g.band):`<span class="muted">ناقص</span>`}${a.level==="fail"?` <span class="pill bad">محروم</span>`:""}</td>`;
+VIEWS.grades = () => {
+  const p = pickers(); if(!p) return `<div class="card empty">أضف مادة أولاً من <a href="#subjects">المواد</a>.</div>`;
+  if(!ui.sectionId) return p.html + `<div class="card empty">لا توجد شعب لهذه المادة.</div>`;
+  const sts = studentsOf(ui.sectionId), sj=p.sj, dist={};
+  const rows = sts.map(st=>{ const g=gradeRow(sj,st), a=attStats(sj.id,st.id,ui.sectionId); if(g.complete) dist[g.band.code]=(dist[g.band.code]||0)+1;
+    return `<tr><td class="sticky">${h(st.name)}</td>${sj.components.map(c=>c.auto?`<td class="n">${h(g.vals[c.key]??"—")}</td>`:
+      `<td class="n"><input class="gi" type="number" min="0" max="${h(c.max)}" step="0.5" value="${h(g.vals[c.key]??"")}" data-grade="${c.key}" data-st="${st.id}" aria-label="${h(c.name)}"></td>`).join("")}
+      ${totCells(g,a,st.id)}</tr>`; }).join("");
+  const done = Object.values(dist).reduce((x,y)=>x+y,0);
+  return p.html + `<div class="card"><div class="row noprint" style="margin-bottom:10px"><button class="btn g" data-act="csvGrades">نسخ الجدول (CSV)</button><button class="btn g" data-act="dlGrades">تنزيل Excel (CSV)</button><button class="btn g" data-act="print">طباعة</button></div>
+   <h3>${h(sj.name)} — ${h(secLabel(sec(ui.sectionId)))}</h3>
+  ${sts.length?`<div class="scroll"><table><tr><th class="sticky">الطالب</th>${sj.components.map(c=>`<th class="n">${h(c.name)}<br><span class="muted">/${h(c.max)}</span></th>`).join("")}<th class="n">المجموع</th><th class="n">التقدير</th></tr>${rows}</table></div>`:`<div class="empty">لا يوجد طلبة.</div>`}</div>
+  ${done?`<div class="card"><h3>توزيع التقديرات (${done} طالب مكتمل الدرجات)</h3>${D.settings.bands.map(b=>{ const n=dist[b.code]||0; return `<div class="row" style="align-items:center;margin:6px 0"><span style="width:150px">${h(b.code)} · ${h(b.name)}</span><div class="bar f"><i style="width:${n/done*100}%;background:${b.min>=50?"var(--pri)":"var(--red)"}"></i></div><span class="n" style="width:60px">${n}</span></div>`; }).join("")}</div>`:""}`;
+};
+
+VIEWS.reports = () => {
+  if(!D.students.length) return `<div class="card empty">لا يوجد طلبة بعد.</div>`;
+  const all = [...D.students].sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+  if(!ui.rptStudent || !all.some(s=>s.id===ui.rptStudent)) ui.rptStudent = all[0].id;
+  const st = all.find(s=>s.id===ui.rptStudent), s = sec(st.sectionId), subs = s?subjectsForSection(s):[];
+  let units=0, pts=0;
+  const rows = subs.map(sj=>{ const a=attStats(sj.id,st.id,s.id), g=gradeRow(sj,st); if(g.complete){ units+=+sj.units||0; pts+=(+sj.units||0)*g.total; }
+    return `<tr><td>${h(sj.name)}</td><td class="n">${h(sj.units)}</td><td class="n">${a.n?`${a.p+a.l}/${a.n}`:"—"}</td><td class="n">${lvlPill(a)}</td><td class="n">${g.total}</td><td class="n">${g.complete?bandPill(g.band):`<span class="muted">ناقص</span>`}</td></tr>`; }).join("");
+  return `<div class="card noprint"><div class="row"><div class="f"><label>الطالب</label><select id="rptSt">${all.map(x=>`<option value="${x.id}" ${x.id===st.id?"selected":""}>${h(x.name)} — ${h(sec(x.sectionId)?.name||"")}</option>`).join("")}</select></div><button class="btn g" data-act="print">طباعة الكشف</button></div></div>
+  <div class="card"><h2>كشف الطالب: ${h(st.name)}</h2><p class="muted">${h(secLabel(s))}${st.no?` · الرقم ${h(st.no)}`:""} · ${h(D.settings.year)} · ${h(D.settings.semester)}</p>
+  ${subs.length?`<div class="scroll"><table><tr><th>المادة</th><th class="n">الوحدات</th><th class="n">الحضور</th><th class="n">الغياب</th><th class="n">المجموع</th><th class="n">التقدير</th></tr>${rows}</table></div>
+  ${units?`<p><b>المعدل الموزون بالوحدات (للمواد المكتملة): ${(pts/units).toFixed(2)}</b></p>`:""}`:`<div class="empty">لا توجد مواد لشعبة هذا الطالب.</div>`}</div>`;
+};
+
+VIEWS.sync = () => { const s=D.sync;
+  return `<div class="g2"><div class="card"><h3>إعداد الربط مع منصة الحضور</h3>
+    <label>عنوان منصة الحضور</label><input id="syUrl" dir="ltr" value="${h(s.url)}">
+    <label>مفتاح الربط</label><input id="syKey" dir="ltr" type="password" value="${h(s.key)}" placeholder="ATT-..." autocomplete="off">
+    <p class="muted">أنشئ المفتاح من منصة الحضور: الإعدادات ← الربط مع منصة الإدارة الأكاديمية. المفتاح يُحفظ في هذا المتصفح فقط.</p>
+    <label>سحب المحاضرات ابتداءً من تاريخ (بداية الفصل)</label><input id="sySince" type="date" value="${h(s.since)}">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="syAuto" style="width:22px;min-height:22px" ${s.auto?"checked":""}> مزامنة تلقائية عند فتح المنصة وكل 5 دقائق</label>
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="saveSync">حفظ واختبار الاتصال</button></div></div>
+  <div class="card"><h3>المزامنة</h3>
+    <p>① <b>إرسال الطلبة</b>: ترسل كل الشعب وأسماء الطلبة والمواد إلى منصة الحضور (تُضاف الأسماء الجديدة فقط ولا يُحذف شيء هناك).</p>
+    <p>② <b>سحب الحضور</b>: تجلب المحاضرات المغلقة من منصة الحضور وتسجّلها في المادة والشعبة المطابقة.</p>
+    <div class="row"><button class="btn gold" data-act="push" ${s.key?"":"disabled"}>① إرسال الطلبة</button><button class="btn" data-act="pull" ${s.key?"":"disabled"}>② سحب الحضور</button></div>
+    <p class="muted">آخر إرسال: ${h(s.lastPush||"—")} · آخر سحب: ${h(s.lastPull||"—")}</p>
+    <div class="log" id="syLog">${h(s.log.slice(-40).join("\n")||"لا توجد عمليات بعد.")}</div></div></div>
+  ${s.pending.length?`<div class="card"><h3>محاضرات تحتاج تحديد المادة (${s.pending.length})</h3><p class="muted">لم تُطابق المادة تلقائياً. اختر المادة مرة واحدة وتُطبَّق على كل المحاضرات المشابهة لاحقاً.</p>
+    <div class="scroll"><table><tr><th>المحاضرة</th><th>الشعبة في منصة الحضور</th><th>المادة هنا</th></tr>${s.pending.map((l,i)=>{ const scs=matchSection(l); const opts=scs?subjectsForSection(scs):[];
+      return `<tr><td>${h(l.title)}${l.subject?` — ${h(l.subject)}`:""}<div class="muted">${h(l.date)}</div></td><td>${h(l.department)} / ${h(l.section)}${scs?"":` <span class="pill bad">لا توجد شعبة مطابقة</span>`}</td>
+      <td>${opts.length?`<select data-assign="${i}"><option value="">— اختر —</option>${opts.map(o=>`<option value="${o.id}">${h(o.name)}</option>`).join("")}</select>`:`<span class="muted">أضف المادة لهذه الشعبة أولاً</span>`}</td></tr>`; }).join("")}</table></div></div>`:""}`;
+};
+
+VIEWS.settings = () => { const S=D.settings; const bytes=(localStorage.getItem(KEY)||"").length;
+  return `<div class="g2"><div class="card"><h3>عام</h3>
+    <label>المؤسسة</label><input id="sInst" value="${h(S.institution)}"><div class="row"><div class="f"><label>العام الدراسي</label><input id="sYear" value="${h(S.year)}"></div><div class="f"><label>الفصل</label><input id="sSem" value="${h(S.semester)}"></div></div>
+    <h3 style="margin-top:18px">قواعد الغياب</h3><div class="row"><div class="f"><label>نسبة الإنذار %</label><input id="sWarn" type="number" min="1" max="100" value="${h(S.warnPct)}"></div><div class="f"><label>نسبة الحرمان %</label><input id="sFail" type="number" min="1" max="100" value="${h(S.failPct)}"></div><div class="f"><label>لا إنذار قبل عدد محاضرات</label><input id="sMin" type="number" min="1" max="30" value="${h(S.minSessions??3)}"></div></div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="sExc" style="width:22px;min-height:22px" ${S.excusedCounts?"checked":""}> احتساب الغياب بعذر (مجاز) ضمن نسبة الغياب</label>
+    <p class="muted">اضبط النسب حسب تعليمات جامعتك. المتأخر يُحسب حاضراً.</p>
+    <button class="btn" data-act="saveSettings">حفظ</button></div>
+  <div class="card"><h3>سلّم التقديرات (بولونيا)</h3><div class="scroll"><table><tr><th>الرمز</th><th>التقدير</th><th class="n">من</th></tr>${S.bands.map((b,i)=>`<tr><td>${h(b.code)}</td><td><input value="${h(b.name)}" data-band="name" data-i="${i}"></td><td class="n"><input class="gi" type="number" value="${h(b.min)}" data-band="min" data-i="${i}"></td></tr>`).join("")}</table></div>
+    <button class="btn sm g" style="margin-top:8px" data-act="resetBands">استعادة السلّم الافتراضي</button></div></div>
+  <div class="card"><h3>النسخ الاحتياطي</h3><p>كل البيانات محفوظة في هذا المتصفح على هذا الجهاز فقط (${(bytes/1024).toFixed(0)} كيلوبايت). إذا مُسح سجل المتصفح ضاعت البيانات، لذلك خذ نسخة أسبوعياً واحفظها على فلاشة.</p>
+    <div class="row"><button class="btn" data-act="backup">تنزيل نسخة احتياطية</button><label class="btn g" style="margin:0;color:var(--pri);display:inline-flex;align-items:center">استعادة نسخة<input type="file" id="restoreFile" accept=".json,application/json" hidden></label><button class="btn r" data-act="wipe">مسح كل البيانات</button></div></div>`;
+};
+
+AFTER.students = () => { $("stuSec").onchange=e=>{ui.sectionId=e.target.value;render();}; $("stuQ").oninput=e=>{ ui.q=e.target.value; const pos=e.target.selectionStart; render(); const q=$("stuQ"); q.focus(); q.setSelectionRange(pos,pos); }; };
+const pk = () => { if($("pkSub")) $("pkSub").onchange=e=>{ui.subjectId=e.target.value; ui.sectionId=""; render();}; if($("pkSec")) $("pkSec").onchange=e=>{ui.sectionId=e.target.value;render();}; };
+AFTER.attendance = pk; AFTER.grades = pk;
+AFTER.reports = () => { $("rptSt").onchange=e=>{ui.rptStudent=e.target.value;render();}; };
+AFTER.settings = () => { $("restoreFile").onchange = e => { const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ const d=JSON.parse(t); if(!d.students||!d.sections) throw 0;
+  ask("استعادة النسخة؟", "ستُستبدل كل البيانات الحالية بالنسخة المختارة.", ()=>{ D=Object.assign(blank(),d); D.sync=Object.assign(blank().sync,d.sync); save(); toast("تمت الاستعادة"); render(); }); }catch(_){ toast("الملف ليس نسخة احتياطية صالحة"); } }); }; };
+
+// ============================================================ الحوارات
+function ask(title, msg, ok, input){
+  $("dlgForm").innerHTML = `<h3>${h(title)}</h3><p>${h(msg)}</p>${input!==undefined?`<input id="dlgIn" value="${h(input)}">`:""}<div class="row" style="margin-top:14px"><button class="btn" value="ok">تأكيد</button><button class="btn g" value="no" formnovalidate>إلغاء</button></div>`;
+  const d=$("dlg"); d.returnValue=""; d.onclose=()=>{ if(d.returnValue==="ok") ok(input!==undefined?clean($("dlgIn").value):undefined); }; d.showModal(); if(input!==undefined) $("dlgIn").select();
+}
+
+// ============================================================ الأفعال
+const ACT = {};
+ACT.addDep = () => { const n=clean($("depName").value); if(!n) return toast("اكتب اسم القسم"); if(D.departments.some(d=>d.name===n)) return toast("القسم موجود");
+  D.departments.push({id:uid(),name:n}); save(); render(); };
+ACT.renDep = b => { const d=dep(b.dataset.id); ask("تعديل اسم القسم","",v=>{ if(v){ d.name=v; save(); render(); } }, d.name); };
+ACT.delDep = b => { const d=dep(b.dataset.id); ask("حذف القسم؟", `سيُحذف «${d.name}» مع شعبه وطلبته ومواده وحضورهم ودرجاتهم.`, ()=>{
+  const secs=D.sections.filter(s=>s.deptId===d.id).map(s=>s.id); purgeSections(secs); D.subjects=D.subjects.filter(s=>s.deptId!==d.id); D.departments=D.departments.filter(x=>x.id!==d.id); save(); render(); }); };
+function purgeSections(ids){ const stu=new Set(D.students.filter(s=>ids.includes(s.sectionId)).map(s=>s.id));
+  D.students=D.students.filter(s=>!stu.has(s.id)); D.sessions=D.sessions.filter(x=>!ids.includes(x.sectionId)); D.sections=D.sections.filter(s=>!ids.includes(s.id));
+  for(const g of Object.values(D.grades)) for(const k of Object.keys(g)) if(stu.has(k)) delete g[k]; }
+ACT.addSec = () => { const n=clean($("secName").value), deptId=$("secDep").value, stage=+$("secStage").value; if(!n) return toast("اكتب اسم الشعبة");
+  if(D.sections.some(s=>s.deptId===deptId&&s.stage===stage&&s.name===n)) return toast("الشعبة موجودة"); D.sections.push({id:uid(),deptId,stage,name:n}); save(); render(); };
+ACT.renSec = b => { const s=sec(b.dataset.id); ask("تعديل اسم الشعبة","",v=>{ if(v){ s.name=v; save(); render(); } }, s.name); };
+ACT.delSec = b => { const s=sec(b.dataset.id); ask("حذف الشعبة؟", `ستُحذف «${secLabel(s)}» وطلبتها وحضورهم ودرجاتهم.`, ()=>{ purgeSections([s.id]); save(); render(); }); };
+ACT.bulkAdd = () => { const lines=$("bulkNames").value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean); let add=0, dup=0;
+  const ex=new Set(studentsOf(ui.sectionId).map(s=>norm(s.name)));
+  for(const l of lines){ let no="", name=l; const m=l.split(/\t|,|،|;/).map(x=>x.trim()).filter(Boolean);
+    if(m.length>=2){ const num=m.find(x=>/^\d+$/.test(x)); if(num){ no=num; name=m.filter(x=>x!==num).join(" "); } else name=m.join(" "); }
+    name=clean(name.replace(/^\d+[.)-]\s*/,"")); if(!name) continue; if(ex.has(norm(name))){dup++;continue;} ex.add(norm(name)); D.students.push({id:uid(),name,no,sectionId:ui.sectionId}); add++; }
+  save(); toast(`أُضيف ${add} طالب${dup?`، وتُرك ${dup} مكرر`:""}`); render(); };
+ACT.editStu = b => { const s=D.students.find(x=>x.id===b.dataset.id);
+  $("dlgForm").innerHTML=`<h3>تعديل الطالب</h3><label>الاسم</label><input id="eName" value="${h(s.name)}"><label>الرقم</label><input id="eNo" value="${h(s.no||"")}"><label>الشعبة</label>${sectionSelect("eSec",s.sectionId)}<div class="row" style="margin-top:14px"><button class="btn" value="ok">حفظ</button><button class="btn g" value="no">إلغاء</button></div>`;
+  const d=$("dlg"); d.returnValue=""; d.onclose=()=>{ if(d.returnValue==="ok"){ s.name=clean($("eName").value)||s.name; s.no=clean($("eNo").value); s.sectionId=$("eSec").value; save(); render(); } }; d.showModal(); };
+ACT.delStu = b => { const s=D.students.find(x=>x.id===b.dataset.id); ask("حذف الطالب؟", s.name, ()=>{ D.students=D.students.filter(x=>x.id!==s.id); for(const g of Object.values(D.grades)) delete g[s.id]; for(const x of D.sessions) delete x.records[s.id]; save(); render(); }); };
+ACT.addSub = () => { const n=clean($("sjName").value); if(!n) return toast("اكتب اسم المادة");
+  D.subjects.push({id:uid(),name:n,deptId:$("sjDep").value,stage:+$("sjStage").value,units:+$("sjUnits").value||0,sectionIds:[],components:DEF_COMPS()}); save(); render(); };
+ACT.renSub = b => { const s=sub(b.dataset.id); ask("تعديل اسم المادة","",v=>{ if(v){ s.name=v; save(); render(); } }, s.name); };
+ACT.delSub = b => { const s=sub(b.dataset.id); ask("حذف المادة؟", `ستُحذف «${s.name}» مع حضورها ودرجاتها.`, ()=>{ D.subjects=D.subjects.filter(x=>x.id!==s.id); D.sessions=D.sessions.filter(x=>x.subjectId!==s.id); delete D.grades[s.id]; save(); render(); }); };
+ACT.togSec = b => { const sj=sub(b.dataset.id), all=D.sections.filter(s=>s.deptId===sj.deptId&&s.stage===sj.stage).map(s=>s.id);
+  let cur = sj.sectionIds?.length ? [...sj.sectionIds] : [...all]; cur = cur.includes(b.dataset.sec) ? cur.filter(x=>x!==b.dataset.sec) : [...cur,b.dataset.sec];
+  if(!cur.length) return toast("يجب أن تبقى شعبة واحدة على الأقل"); sj.sectionIds = cur.length===all.length ? [] : cur; save(); render(); };
+ACT.addComp = b => { const sj=sub(b.dataset.id); sj.components.push({key:"c"+uid().slice(-5),name:"مكوّن جديد",max:0}); save(); render(); };
+ACT.delComp = b => { const sj=sub(b.dataset.id); sj.components.splice(+b.dataset.i,1); save(); render(); };
+ACT.addSes = () => { const st=studentsOf(ui.sectionId); if(!st.length) return toast("لا يوجد طلبة في الشعبة");
+  const r={}; st.forEach(s=>r[s.id]="present"); D.sessions.push({id:uid(),subjectId:ui.subjectId,sectionId:ui.sectionId,date:$("sesDate").value||today(),title:clean($("sesTitle").value),source:"manual",records:r}); save(); render(); };
+ACT.delSes = b => { const x=D.sessions.find(s=>s.id===b.dataset.id); ask("حذف المحاضرة؟", `${x.date} ${x.title||""}`+(x.source==="sync"?" — ستعود عند المزامنة القادمة ما لم تُحذف من منصة الحضور.":""), ()=>{ D.sessions=D.sessions.filter(s=>s.id!==x.id); save(); render(); }); };
+ACT.cyc = b => { const x=D.sessions.find(s=>s.id===b.dataset.ses), cur=x.records[b.dataset.st]||"absent", nx=CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];
+  x.records[b.dataset.st]=nx; if(x.source==="sync") x.edited=true; save(); render(); };
+ACT.smart = () => { const sts=studentsOf(ui.sectionId); if(!sts.length) return toast("لا يوجد طلبة في الشعبة");
+  $("dlgForm").innerHTML=`<h3>حضور ذكي من قائمة ورقية</h3><p class="muted">الصق أسماء الحاضرين كما هي (من صورة مقروءة نصياً، أو من واتساب، أو مكتوبة بأخطاء إملائية). تُطابق المنصة كل اسم مع أقرب طالب في الشعبة، والباقون يُسجّلون غائبين.</p>
+    <label>التاريخ</label><input id="smDate" type="date" value="${$("sesDate")?.value||today()}"><label>الأسماء</label><textarea id="smText"></textarea>
+    <div id="smOut"></div><div class="row" style="margin-top:12px"><button class="btn g" type="button" id="smCheck">مطابقة</button><button class="btn" value="ok" id="smOk" disabled>تسجيل الحضور</button><button class="btn g" value="no">إلغاء</button></div>`;
+  let matched=null;
+  $("smCheck").onclick = () => { const lines=$("smText").value.split(/\r?\n|،|,/).map(clean).filter(l=>l.length>2); const used=new Set(); const out=[];
+    matched=new Set(); for(const l of lines){ const m=bestMatch(l.replace(/^\d+[.)-]?\s*/,""), sts.filter(s=>!used.has(s.id)));
+      if(m.s && m.score>=0.72){ used.add(m.s.id); matched.add(m.s.id); out.push(`<tr><td>${h(l)}</td><td>${h(m.s.name)}</td><td class="n"><span class="pill ${m.score>=0.9?"ok":"w"}">${Math.round(m.score*100)}%</span></td></tr>`); }
+      else out.push(`<tr><td>${h(l)}</td><td colspan="2"><span class="pill bad">لم يُطابق</span>${m.s?` <span class="muted">أقرب: ${h(m.s.name)}</span>`:""}</td></tr>`); }
+    $("smOut").innerHTML = `<p><b>${matched.size}</b> حاضر من ${sts.length}. راجع المطابقات الصفراء.</p><div class="scroll" style="max-height:260px"><table><tr><th>المكتوب</th><th>الطالب</th><th class="n">التطابق</th></tr>${out.join("")}</table></div>`;
+    $("smOk").disabled = !matched.size; };
+  const d=$("dlg"); d.returnValue=""; d.onclose=()=>{ if(d.returnValue==="ok" && matched){ const r={}; sts.forEach(s=>r[s.id]=matched.has(s.id)?"present":"absent");
+    D.sessions.push({id:uid(),subjectId:ui.subjectId,sectionId:ui.sectionId,date:$("smDate").value||today(),title:"حضور ذكي",source:"smart",records:r}); save(); toast(`سُجّل ${matched.size} حاضراً`); render(); } }; d.showModal(); };
+function gradesTable(){ const sj=sub(ui.subjectId), sts=studentsOf(ui.sectionId); const head=["الطالب","الرقم",...sj.components.map(c=>`${c.name} (${c.max})`),"المجموع","التقدير","الغياب %"];
+  const rows=sts.map(st=>{ const g=gradeRow(sj,st), a=attStats(sj.id,st.id,ui.sectionId); return [st.name,st.no||"",...sj.components.map(c=>g.vals[c.key]??""),g.total,g.complete?`${g.band.code} ${g.band.name}`:"ناقص",a.n?a.pct.toFixed(1):""]; });
+  return [head,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\r\n"); }
+ACT.csvGrades = () => { const t=gradesTable(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("نُسخ الجدول، الصقه في Excel"),()=>toast("تعذّر النسخ")); };
+function download(name, text, type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+ACT.dlGrades = () => { const sj=sub(ui.subjectId); download(`درجات ${sj.name} - ${sec(ui.sectionId).name}.csv`, "﻿"+gradesTable(), "text/csv;charset=utf-8"); };
+ACT.print = () => { try{ window.print(); }catch(e){ toast("الطباعة غير متاحة هنا"); } };
+ACT.saveSettings = () => { const S=D.settings; S.institution=clean($("sInst").value); S.year=clean($("sYear").value); S.semester=clean($("sSem").value);
+  S.warnPct=Math.max(1,+$("sWarn").value||10); S.failPct=Math.max(S.warnPct,+$("sFail").value||15); S.minSessions=Math.max(1,+$("sMin").value||3); S.excusedCounts=$("sExc").checked; save(); toast("حُفظت الإعدادات"); render(); };
+ACT.resetBands = () => { D.settings.bands=DEF_BANDS.map(b=>({...b})); save(); render(); };
+ACT.backup = () => { download(`نسخة-المنصة-الأكاديمية-${today()}.json`, JSON.stringify({...D, sync:{...D.sync, key:""}},null,1), "application/json"); toast("نُزّلت النسخة (بدون مفتاح الربط)"); };
+ACT.wipe = () => ask("مسح كل البيانات؟", "لا يمكن التراجع. خذ نسخة احتياطية قبل المسح.", ()=>{ D=blank(); save(); render(); });
+
+// إدخال الدرجات والمكوّنات وسلّم التقديرات
+document.addEventListener("change", e => { const t=e.target;
+  if(t.dataset.grade){ const v=t.value===""?"":Math.max(0,+t.value); const sj=sub(ui.subjectId), c=sj.components.find(c=>c.key===t.dataset.grade);
+    if(v!=="" && v>+c.max){ toast(`أعلى درجة لـ «${c.name}» هي ${c.max}`); t.value=c.max; }
+    (D.grades[sj.id] ||= {}); (D.grades[sj.id][t.dataset.st] ||= {})[t.dataset.grade] = t.value===""?"":+t.value; save();
+    const st=D.students.find(x=>x.id===t.dataset.st), g=gradeRow(sj,st), a=attStats(sj.id,st.id,st.sectionId), tmp=document.createElement("tr");
+    tmp.innerHTML=totCells(g,a,st.id); $("tot-"+st.id).replaceWith(tmp.children[0]); $("band-"+st.id).replaceWith(tmp.children[0]); }
+  else if(t.dataset.comp){ const c=sub(t.dataset.id).components[+t.dataset.i]; c[t.dataset.comp] = t.dataset.comp==="max" ? Math.max(0,+t.value||0) : clean(t.value)||c.name; save(); render(); }
+  else if(t.dataset.band){ const b=D.settings.bands[+t.dataset.i]; b[t.dataset.band] = t.dataset.band==="min" ? +t.value||0 : clean(t.value); D.settings.bands.sort((a,b)=>b.min-a.min); save(); }
+  else if(t.dataset.assign!==undefined && t.value){ assignPending(+t.dataset.assign, t.value); } });
+document.addEventListener("click", e => { const b=e.target.closest("[data-act]"); if(!b) return; e.preventDefault(); const f=ACT[b.dataset.act]; if(f) f(b); });
+
+// ============================================================ الربط مع منصة الحضور
+function slog(t){ D.sync.log.push(stamp()+"  "+t); D.sync.log=D.sync.log.slice(-200); save(); const l=$("syLog"); if(l){ l.textContent=D.sync.log.slice(-40).join("\n"); l.scrollTop=1e9; } }
+async function call(path, opts={}){
+  const base=D.sync.url.replace(/\/+$/,""); if(!/^https:\/\//.test(base) && !/^http:\/\/(127\.0\.0\.1|localhost)/.test(base)) throw new Error("العنوان يجب أن يبدأ بـ https://");
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),20000);
+  try{ const r=await fetch(base+path,{...opts,signal:ctl.signal,credentials:"omit",headers:{"Authorization":"Bearer "+D.sync.key,...(opts.body?{"Content-Type":"application/json"}:{})}});
+    let d={}; try{ d=await r.json(); }catch(_){}
+    if(r.status===404 && !d.message) throw new Error("منصة الحضور لا تستجيب للربط: تأكد أنها تعمل والرابط الدائم متصل، وأن الربط مفعّل فيها.");
+    if(!r.ok || d.success===false) throw new Error(d.message || ("خطأ "+r.status)); return d; }
+  catch(e){ if(e.name==="AbortError") throw new Error("انتهت مهلة الاتصال: هل اللابتوب يعمل ومتصل بالإنترنت؟"); if(e instanceof TypeError) throw new Error("تعذّر الوصول إلى منصة الحضور: اللابتوب مطفأ أو غير متصل، أو العنوان خطأ."); throw e; }
+  finally{ clearTimeout(t); } }
+ACT.saveSync = async () => { const s=D.sync; s.url=clean($("syUrl").value).replace(/\/+$/,""); s.key=clean($("syKey").value); s.since=$("sySince").value; s.auto=$("syAuto").checked; save();
+  if(!s.key) return toast("الصق مفتاح الربط");
+  try{ const d=await call("/api/sync/ping"); slog(`✓ متصل بمنصة الحضور ${d.version}${d.institution?" — "+d.institution:""}`); toast("الاتصال ناجح ✓"); render(); }
+  catch(e){ slog("✗ "+e.message); toast(e.message); } };
+ACT.push = async () => { const subs=[...new Set(D.subjects.map(s=>s.name))];
+  const students=D.students.map(st=>{ const s=sec(st.sectionId); return s?{full_name:st.name,student_no:st.no||"",department:groupLabel(s),section:s.name}:null; }).filter(Boolean);
+  try{ slog(`… إرسال ${students.length} طالب و${subs.length} مادة`); const d=await call("/api/sync/roster",{method:"POST",body:JSON.stringify({students,subjects:subs})});
+    D.sync.lastPush=stamp(); D.sync.rosterSig=rosterSig(); slog(`✓ أُضيف ${d.added} طالب جديد، حُدّث ${d.updated}`); toast(`أُرسلت القائمة: ${d.added} جديد`); render(); }
+  catch(e){ slog("✗ "+e.message); toast(e.message); } };
+const rosterSig = () => D.students.length+"|"+D.sections.length+"|"+D.subjects.length+"|"+D.students.reduce((a,s)=>a+s.name.length+(s.no||"").length,0);
+
+function matchSection(l){ return D.sections.find(s=>norm(groupLabel(s))===norm(l.department) && norm(s.name)===norm(l.section))
+  || D.sections.find(s=>norm(s.name)===norm(l.section) && norm(l.department).includes(norm(dep(s.deptId)?.name||"#"))); }
+function lectureSubject(l, s){ const opts=subjectsForSection(s); const key=norm(l.department)+"|"+norm(l.section)+"|"+norm(l.subject||l.title);
+  if(D.sync.assign[key]) return sub(D.sync.assign[key]);
+  const nm=norm(l.subject); if(nm){ const m=opts.find(o=>norm(o.name)===nm) || opts.find(o=>norm(l.subject).includes(norm(o.name))||norm(o.name).includes(nm)); if(m) return m; }
+  const tm=norm(l.title); const m2=opts.find(o=>tm.includes(norm(o.name))); if(m2) return m2;
+  return opts.length===1 ? opts[0] : null; }
+function importLecture(l, s, sj){
+  const sts=studentsOf(s.id); const byNo={}, byName={}; sts.forEach(x=>{ if(x.no) byNo[x.no]=x; byName[norm(x.name)]=x; });
+  let added=0; const r={};
+  for(const rec of l.records){ let st=(rec.student_no&&byNo[rec.student_no]) || byName[norm(rec.full_name)];
+    if(!st){ const m=bestMatch(rec.full_name, sts); if(m.score>=0.93) st=m.s; }
+    if(!st){ st={id:uid(),name:clean(rec.full_name),no:rec.student_no||"",sectionId:s.id}; D.students.push(st); sts.push(st); byName[norm(st.name)]=st; added++; }
+    r[st.id]=rec.status; }
+  const ex=D.sessions.find(x=>x.extId===l.id);
+  if(ex){ if(!ex.edited){ ex.records=r; ex.subjectId=sj.id; ex.sectionId=s.id; ex.date=l.date; ex.title=l.title; } }
+  else D.sessions.push({id:uid(),extId:l.id,subjectId:sj.id,sectionId:s.id,date:l.date,title:l.title,source:"sync",records:r});
+  return {added, isNew:!ex}; }
+function assignPending(i, subjectId){ const l=D.sync.pending[i], s=matchSection(l), sj=sub(subjectId); if(!l||!s||!sj) return;
+  D.sync.assign[norm(l.department)+"|"+norm(l.section)+"|"+norm(l.subject||l.title)] = sj.id;
+  const still=[]; for(const p of D.sync.pending){ const ps=matchSection(p), psj=ps&&lectureSubject(p,ps); if(ps&&psj) importLecture(p,ps,psj); else still.push(p); }
+  D.sync.pending=still; save(); toast("حُدّدت المادة"); render(); }
+let pulling=false;
+ACT.pull = async (silent) => { if(pulling) return; pulling=true;
+  try{ let offset=0, n=0, nw=0, added=0, pend=[]; const since=D.sync.since||"";
+    do{ const d=await call(`/api/sync/attendance?offset=${offset}${since?"&since="+since:""}`);
+      for(const l of d.lectures){ const s=matchSection(l), sj=s&&lectureSubject(l,s); if(!s||!sj){ pend.push(l); continue; }
+        const r=importLecture(l,s,sj); n++; if(r.isNew) nw++; added+=r.added; }
+      offset=d.next_offset; } while(offset!=null);
+    D.sync.pending=pend; D.sync.lastPull=stamp(); save();
+    slog(`✓ سُحبت ${n} محاضرة (${nw} جديدة)${added?`، وأُضيف ${added} طالب لم يكن مسجّلاً هنا`:""}${pend.length?`، و${pend.length} تحتاج تحديد المادة`:""}`);
+    if(silent!==true) toast(`تمت المزامنة: ${nw} محاضرة جديدة`); render(); }
+  catch(e){ slog("✗ "+e.message); if(silent!==true) toast(e.message); }
+  finally{ pulling=false; } };
+async function autoSync(){ if(!D.sync.key || !D.sync.auto) return;
+  if(D.sync.rosterSig!==rosterSig()) await ACT.push(); await ACT.pull(true); }
+
+render();
+autoSync(); setInterval(autoSync, 5*60*1000);
+}
+</script>
+</body>
+</html>
