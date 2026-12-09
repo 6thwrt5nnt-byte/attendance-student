@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https: http://127.0.0.1:5000">
+<title>بطاقة الطالب الأكاديمية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1e8;--card:#fff;--ink:#1c2a22;--mute:#66736a;--pri:#0f4d3a;--pri2:#e4efe8;--gold:#b38b1d;--gold2:#f6eed5;--red:#a8231c;--red2:#fbe4e2;--line:#e4dfd2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:0 14px 40px}
+header{background:var(--pri);color:#fff;padding:22px 18px 70px;text-align:center;position:relative}
+header .inst{font-size:15px;opacity:.85}
+header h1{margin:4px 0 0;font-size:clamp(22px,5vw,28px);font-weight:800}
+header .term{display:inline-block;margin-top:8px;background:rgba(255,255,255,.14);border-radius:99px;padding:4px 14px;font-size:14px}
+.id{background:var(--card);border-radius:18px;margin:-52px auto 16px;padding:18px;box-shadow:0 8px 28px rgba(0,0,0,.08);position:relative;border-top:5px solid var(--gold)}
+.id h2{margin:0;font-size:clamp(21px,5vw,26px);line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px;margin-top:6px}
+.meta b{color:var(--ink);font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{background:var(--pri2);color:var(--pri);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.tag.g{background:var(--gold2);color:var(--gold)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.sum div{background:var(--card);border-radius:14px;padding:12px;text-align:center;border:1px solid var(--line)}
+.sum b{display:block;font-size:26px;color:var(--pri);line-height:1.2}
+.sum span{font-size:13px;color:var(--mute)}
+.course{background:var(--card);border-radius:16px;border:1px solid var(--line);margin-bottom:14px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ch h3{flex:1;margin:0;font-size:18px;line-height:1.35}
+.score{text-align:center;min-width:78px}
+.score b{display:block;font-size:30px;line-height:1;color:var(--pri)}
+.score small{color:var(--mute);font-size:12px}
+.letter{display:inline-block;margin-top:4px;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--pri2);color:var(--pri)}
+.letter.f{background:var(--red2);color:var(--red)}.letter.n{background:#eee;color:var(--mute)}
+.parts{padding:10px 16px 6px}
+.row{display:grid;grid-template-columns:1fr 78px;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border-bottom:0}
+.row .v{text-align:left;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.row .v small{color:var(--mute);font-weight:400}
+.bar{grid-column:1/-1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.att{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#faf8f2;font-size:14px;color:var(--mute)}
+.att b{color:var(--ink)}
+.att .warn{color:var(--red);font-weight:700}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:18px;line-height:1.8}
+.foot code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--ink);font-size:14px;letter-spacing:1px}
+.btns{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.btn{border:0;background:var(--pri);color:#fff;border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:46px}
+.btn.l{background:var(--pri2);color:var(--pri)}
+form.card{background:var(--card);border-radius:18px;padding:20px;margin:-52px auto 16px;box-shadow:0 8px 28px rgba(0,0,0,.08);border-top:5px solid var(--gold)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 5px}
+input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fcfbf7;min-height:48px}
+input:focus,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--red2);color:var(--red);display:none}
+.hint{font-size:13px;color:var(--mute);margin-top:12px}
+.hide{display:none!important}
+@media(max-width:420px){.sum b{font-size:22px}.ch h3{font-size:16px}.score b{font-size:26px}}
+@media print{body{background:#fff}.btns,.noprint{display:none!important}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}.course{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="inst" id="hInst">جامعة المأمون</div><h1 id="hTitle">بطاقة الطالب الأكاديمية</h1><div class="term hide" id="hTerm"></div></header>
+<div class="wrap">
+  <form class="card hide" id="look" autocomplete="off">
+    <h2 style="margin:0 0 4px;font-size:22px">الاستعلام عن الدرجات</h2>
+    <div class="hint" style="margin-top:0">اكتب اسمك كما هو في سجلات القسم (الثنائي على الأقل) ورقمك الجامعي.</div>
+    <label for="qName">الاسم</label><input id="qName" required placeholder="مثال: علي حسن محمد">
+    <label for="qNo">الرقم الجامعي</label><input id="qNo" required inputmode="numeric" dir="ltr" placeholder="مثال: 2401">
+    <div class="btns" style="justify-content:stretch"><button class="btn" style="flex:1" id="qBtn">عرض درجاتي</button></div>
+    <div class="msg" id="qMsg" role="alert"></div>
+    <div class="hint" id="qHint"></div>
+  </form>
+  <div id="out"></div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const h = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => (v === null || v === undefined || v === "" || isNaN(v)) ? null : Number(v);
+const fmt = v => { const n = num(v); return n === null ? "—" : (Math.round(n * 100) / 100).toLocaleString("en-US"); };
+function b64dec(s){ s = s.replace(/-/g, "+").replace(/_/g, "/"); while(s.length % 4) s += "="; const b = atob(s), u = new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+async function inflate(u){ const ds = new DecompressionStream("deflate-raw"); const r = new Response(new Blob([u]).stream().pipeThrough(ds)); return await r.text(); }
+const isFail = (letter, result) => /راسب|مكمل/.test(String(letter) + String(result));
+
+function render(c){
+  $("look").classList.add("hide");
+  $("hInst").textContent = c.i || "جامعة المأمون";
+  if(c.t){ $("hTerm").textContent = String(c.t).replace(/\s*\|\s*/g, " — "); $("hTerm").classList.remove("hide"); }
+  document.title = "بطاقة " + (c.n || "الطالب");
+  const H = c.h || [], R = c.r || [];
+  const graded = R.filter(r => num(r[2]) !== null && r[3] && r[3] !== "—");
+  const avg = graded.length ? graded.reduce((a, r) => a + Number(r[2]), 0) / graded.length : null;
+  const held = R.reduce((a, r) => a + (r[6] || 0), 0), pres = R.reduce((a, r) => a + (r[6] ? Math.round((r[5] || 0) * r[6] / 100) : 0), 0);
+  const passed = graded.filter(r => !isFail(r[3], r[4])).length;
+  $("out").innerHTML = `
+  <section class="id">
+    <h2>${h(c.n)}</h2>
+    <div class="meta">${c.c ? `<span>الرقم الجامعي: <b dir="ltr">${h(c.c)}</b></span>` : ""}<span>${h(c.d || "")}</span><span>${h(c.s || "")}</span><span>${h(c.x || "")}</span></div>
+    <div class="tags">${c.k ? `<span class="tag">${h(c.k)}</span>` : ""}${c.u ? `<span class="tag g">${h(c.u)}</span>` : ""}</div>
+  </section>
+  <section class="sum">
+    <div><b>${R.length}</b><span>مادة</span></div>
+    <div><b>${avg === null ? "—" : fmt(avg)}</b><span>متوسط المجاميع</span></div>
+    <div><b>${held ? Math.round(pres / held * 100) + "%" : "—"}</b><span>نسبة الحضور</span></div>
+  </section>
+  ${R.length ? R.map(r => { const [name, vals, total, letter, result, attP, n, abs] = r; const f = isFail(letter, result), none = !letter || letter === "—";
+    return `<article class="course"><div class="ch"><h3>${h(name)}</h3><div class="score"><b>${fmt(total)}</b><small>من 100</small><div class="letter ${none ? "n" : f ? "f" : ""}">${h(none ? "لم يكتمل" : letter)}</div></div></div>
+      ${(vals || []).every(v => num(v) === null) ? `<div class="parts" style="color:var(--mute);font-size:14px;padding:12px 16px">لم تُرصد درجات لهذه المادة بعد.</div>` : `<div class="parts">${H.map((p, i) => { const v = num((vals || [])[i]), mx = Number(p[1]) || 0;
+        return `<div class="row"><span>${h(p[0])}</span><span class="v">${v === null ? "—" : fmt(v)} <small>/ ${fmt(mx)}</small></span>${v !== null && mx ? `<div class="bar"><i style="width:${Math.max(0, Math.min(100, v / mx * 100))}%"></i></div>` : ""}</div>`; }).join("")}</div>`}
+      <div class="att"><span>الحضور: <b>${n ? `${fmt(attP)}%` : "—"}</b>${n ? ` (${n} محاضرة)` : ""}</span><span class="${abs >= 3 ? "warn" : ""}">الغياب: <b>${n ? abs : "—"}</b></span>${result && result !== "—" ? `<span>النتيجة: <b>${h(result)}</b></span>` : ""}</div></article>`; }).join("")
+    : `<div class="course" style="padding:20px;text-align:center;color:var(--mute)">لا توجد مواد مسجّلة لهذا الطالب بعد.</div>`}
+  <div class="foot">صادرة بتاريخ <b>${h(c.g || "")}</b>${c.z ? ` · رمز التحقق <code dir="ltr">${h(c.z)}</code>` : ""}<br>
+  للاطلاع فقط — السجل الرسمي محفوظ لدى القسم. ${passed && graded.length ? `ناجح في ${passed} من ${graded.length} مادة مكتملة.` : ""}</div>
+  <div class="btns"><button class="btn" id="pBtn">طباعة / حفظ PDF</button>${apiBase ? `<button class="btn l" id="bBtn">استعلام آخر</button>` : ""}</div>`;
+  $("pBtn").onclick = () => window.print();
+  if($("bBtn")) $("bBtn").onclick = () => { $("out").innerHTML = ""; $("look").classList.remove("hide"); $("qName").focus(); };
+}
+
+const params = new URLSearchParams(location.search);
+let apiBase = params.get("api") || "";
+if(apiBase && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(apiBase) && !/^http:\/\/127\.0\.0\.1:5000$/.test(apiBase)) apiBase = "";
+
+async function fromHash(){
+  const m = location.hash.match(/^#v1\.([A-Za-z0-9_-]+)$/);
+  if(!m) return false;
+  try{ render(JSON.parse(await inflate(b64dec(m[1])))); }
+  catch(e){ $("out").innerHTML = `<div class="course" style="padding:20px;margin-top:-40px;position:relative">تعذّرت قراءة البطاقة. حدّث المتصفح أو امسح الباركود مرة أخرى.</div>`; }
+  return true;
+}
+(async () => {
+  if(await fromHash()) return;
+  $("hTitle").textContent = "الاستعلام عن الدرجات";
+  $("look").classList.remove("hide");
+  if(!apiBase){ $("qHint").textContent = "هذا الرابط لا يحتوي عنوان منصة الحضور. امسح الباركود العام من القسم."; $("qBtn").disabled = true; }
+  $("look").onsubmit = async e => {
+    e.preventDefault(); const msg = $("qMsg"); msg.style.display = "none"; $("qBtn").disabled = true; $("qBtn").textContent = "جارٍ البحث…";
+    try{
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
+      const r = await fetch(apiBase + "/api/grades/lookup", { method: "POST", headers: {"Content-Type": "application/json"}, credentials: "omit", signal: ctl.signal,
+        body: JSON.stringify({ name: $("qName").value, student_no: $("qNo").value }) });
+      clearTimeout(t); let d = {}; try{ d = await r.json(); }catch(_){}
+      if(!r.ok || !d.success) throw new Error(d.message || "تعذّر الاستعلام الآن.");
+      render(d.card);
+    }catch(err){
+      msg.textContent = err.name === "AbortError" || err instanceof TypeError ? "الخدمة غير متاحة الآن (حاسوب القسم مطفأ أو غير متصل). حاول لاحقاً." : err.message;
+      msg.style.display = "block";
+    }finally{ $("qBtn").disabled = false; $("qBtn").textContent = "عرض درجاتي"; }
+  };
+})();
+window.addEventListener("hashchange", fromHash);
+}
+</script>
+</body>
+</html>
