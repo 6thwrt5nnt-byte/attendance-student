@@ -65,9 +65,9 @@ input:focus,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 <div class="wrap">
   <form class="card hide" id="look" autocomplete="off">
     <h2 style="margin:0 0 4px;font-size:22px">الاستعلام عن الدرجات</h2>
-    <div class="hint" style="margin-top:0">اكتب اسمك كما هو في سجلات القسم (الثنائي على الأقل) ورقمك الجامعي.</div>
+    <div class="hint" style="margin-top:0" id="qIntro">اكتب اسمك كما هو في سجلات القسم (الثنائي على الأقل) ورقمك الجامعي.</div>
     <label for="qName">الاسم</label><input id="qName" required placeholder="مثال: علي حسن محمد">
-    <label for="qNo">الرقم الجامعي</label><input id="qNo" required inputmode="numeric" dir="ltr" placeholder="مثال: 2401">
+    <label for="qNo" id="qNoL">الرقم الجامعي</label><input id="qNo" required inputmode="numeric" dir="ltr" placeholder="مثال: 2401">
     <div class="btns" style="justify-content:stretch"><button class="btn" style="flex:1" id="qBtn">عرض درجاتي</button></div>
     <div class="msg" id="qMsg" role="alert"></div>
     <div class="hint" id="qHint"></div>
@@ -113,11 +113,37 @@ function render(c){
     : `<div class="course" style="padding:20px;text-align:center;color:var(--mute)">لا توجد مواد مسجّلة لهذا الطالب بعد.</div>`}
   <div class="foot">صادرة بتاريخ <b>${h(c.g || "")}</b>${c.z ? ` · رمز التحقق <code dir="ltr">${h(c.z)}</code>` : ""}<br>
   للاطلاع فقط — السجل الرسمي محفوظ لدى القسم. ${passed && graded.length ? `ناجح في ${passed} من ${graded.length} مادة مكتملة.` : ""}</div>
-  <div class="btns"><button class="btn" id="pBtn">طباعة / حفظ PDF</button>${apiBase ? `<button class="btn l" id="bBtn">استعلام آخر</button>` : ""}</div>`;
+  <div class="btns"><button class="btn" id="pBtn">طباعة / حفظ PDF</button>${lookupMode ? `<button class="btn l" id="bBtn">استعلام آخر</button>` : ""}</div>`;
   $("pBtn").onclick = () => window.print();
   if($("bBtn")) $("bBtn").onclick = () => { $("out").innerHTML = ""; $("look").classList.remove("hide"); $("qName").focus(); };
 }
 
+let lookupMode = false;
+const normAr = v => String(v ?? "").toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim();
+let gradesDB = null;
+async function loadDB(){
+  if(gradesDB) return gradesDB;
+  const r = await fetch("grades.json?t=" + Date.now(), { cache: "no-store" });
+  if(r.status === 404) throw new Error("لم تُنشر الدرجات بعد. راجع أستاذ المادة.");
+  if(!r.ok) throw new Error("تعذّر تحميل الدرجات الآن. حاول بعد قليل.");
+  return gradesDB = await r.json();
+}
+async function aesOpen(keyBytes, packed){
+  const k = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
+  return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: packed.slice(0, 12) }, k, packed.slice(12)));
+}
+async function staticLookup(name){
+  const words = normAr(name).split(" ").filter(Boolean);
+  if(words.length < 2) throw new Error("اكتب اسمك الثلاثي كما في سجلات القسم.");
+  const db = await loadDB();
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(words.slice(0, 8).join(" ")), "PBKDF2", false, ["deriveBits"]);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64dec(db.s), iterations: db.k }, base, 352));
+  const id = [...bits.slice(0, 12)].map(x => x.toString(16).padStart(2, "0")).join(""), e = db.e[id];
+  if(e === "A") throw new Error("يوجد أكثر من طالب بهذا الاسم. اكتب اسمك الرباعي كاملاً، وإن تكرر فراجع أستاذ المادة.");
+  if(!e) throw new Error(words.length < 3 ? "اكتب اسمك الثلاثي كما في سجلات القسم." : "لم نجد طالباً بهذا الاسم. اكتبه كما هو في سجلات القسم (الثلاثي أو الرباعي).");
+  const ck = await aesOpen(bits.slice(12, 44), b64dec(e[1]));
+  return JSON.parse(await inflate(await aesOpen(ck, b64dec(db.b[e[0]]))));
+}
 const params = new URLSearchParams(location.search);
 let apiBase = params.get("api") || "";
 if(apiBase && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(apiBase) && !/^http:\/\/127\.0\.0\.1:5000$/.test(apiBase)) apiBase = "";
@@ -132,11 +158,16 @@ async function fromHash(){
 (async () => {
   if(await fromHash()) return;
   $("hTitle").textContent = "الاستعلام عن الدرجات";
-  $("look").classList.remove("hide");
-  if(!apiBase){ $("qHint").textContent = "هذا الرابط لا يحتوي عنوان منصة الحضور. امسح الباركود العام من القسم."; $("qBtn").disabled = true; }
+  $("look").classList.remove("hide"); lookupMode = true;
+  if(!apiBase){
+    $("qIntro").textContent = "اكتب اسمك الثلاثي كما هو في سجلات القسم، وإن تشابه اسمك مع زميل فاكتبه رباعياً.";
+    $("qNo").remove(); $("qNoL").remove();
+    loadDB().then(db => { $("qHint").textContent = "آخر تحديث للدرجات: " + (db.g || "—"); if(db.t){ $("hTerm").textContent = String(db.t).replace(/\s*\|\s*/g, " — "); $("hTerm").classList.remove("hide"); } }).catch(err => { $("qHint").textContent = err.message; });
+  }
   $("look").onsubmit = async e => {
     e.preventDefault(); const msg = $("qMsg"); msg.style.display = "none"; $("qBtn").disabled = true; $("qBtn").textContent = "جارٍ البحث…";
     try{
+      if(!apiBase){ render(await staticLookup($("qName").value)); return; }
       const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
       const r = await fetch(apiBase + "/api/grades/lookup", { method: "POST", headers: {"Content-Type": "application/json"}, credentials: "omit", signal: ctl.signal,
         body: JSON.stringify({ name: $("qName").value, student_no: $("qNo").value }) });
@@ -144,7 +175,7 @@ async function fromHash(){
       if(!r.ok || !d.success) throw new Error(d.message || "تعذّر الاستعلام الآن.");
       render(d.card);
     }catch(err){
-      msg.textContent = err.name === "AbortError" || err instanceof TypeError ? "الخدمة غير متاحة الآن (حاسوب القسم مطفأ أو غير متصل). حاول لاحقاً." : err.message;
+      msg.textContent = apiBase && (err.name === "AbortError" || err instanceof TypeError) ? "الخدمة غير متاحة الآن (حاسوب القسم مطفأ أو غير متصل). حاول لاحقاً." : (err.message || "تعذّر الاستعلام الآن. حدّث الصفحة وحاول مجدداً.");
       msg.style.display = "block";
     }finally{ $("qBtn").disabled = false; $("qBtn").textContent = "عرض درجاتي"; }
   };
