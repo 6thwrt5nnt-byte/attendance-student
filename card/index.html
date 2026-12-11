@@ -65,8 +65,9 @@ input:focus,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 <div class="wrap">
   <form class="card hide" id="look" autocomplete="off">
     <h2 style="margin:0 0 4px;font-size:22px">الاستعلام عن الدرجات</h2>
-    <div class="hint" style="margin-top:0">اكتب اسمك الثلاثي كما هو في سجلات القسم، وإن تشابه اسمك مع زميل فاكتبه رباعياً.</div>
-    <label for="qName">الاسم</label><input id="qName" required autocomplete="name" placeholder="مثال: علي حسن محمد">
+    <div class="hint" style="margin-top:0">اكتب اسمك كما هو في سجلات القسم (الثنائي على الأقل) ورقمك الجامعي.</div>
+    <label for="qName">الاسم</label><input id="qName" required placeholder="مثال: علي حسن محمد">
+    <label for="qNo">الرقم الجامعي</label><input id="qNo" required inputmode="numeric" dir="ltr" placeholder="مثال: 2401">
     <div class="btns" style="justify-content:stretch"><button class="btn" style="flex:1" id="qBtn">عرض درجاتي</button></div>
     <div class="msg" id="qMsg" role="alert"></div>
     <div class="hint" id="qHint"></div>
@@ -138,7 +139,7 @@ async function fromHash(){
     try{
       const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
       const r = await fetch(apiBase + "/api/grades/lookup", { method: "POST", headers: {"Content-Type": "application/json"}, credentials: "omit", signal: ctl.signal,
-        body: JSON.stringify({ name: $("qName").value }) });
+        body: JSON.stringify({ name: $("qName").value, student_no: $("qNo").value }) });
       clearTimeout(t); let d = {}; try{ d = await r.json(); }catch(_){}
       if(!r.ok || !d.success) throw new Error(d.message || "تعذّر الاستعلام الآن.");
       render(d.card);
