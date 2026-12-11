@@ -86,7 +86,7 @@ const isFail = (letter, result) => /راسب|مكمل/.test(String(letter) + Str
 
 function render(c){
   $("look").classList.add("hide");
-  $("hInst").textContent = c.i || "جامعة المأمون";
+  $("hInst").textContent = (c.i || "جامعة المأمون") + (c.d ? " — " + c.d : "");
   if(c.t){ $("hTerm").textContent = String(c.t).replace(/\s*\|\s*/g, " — "); $("hTerm").classList.remove("hide"); }
   document.title = "بطاقة " + (c.n || "الطالب");
   const H = c.h || [], R = c.r || [];
@@ -123,8 +123,9 @@ const normAr = v => String(v ?? "").toLowerCase().replace(/[\u064B-\u0652\u0640]
 let gradesDB = null;
 async function loadDB(){
   if(gradesDB) return gradesDB;
-  const r = await fetch("grades.json?t=" + Date.now(), { cache: "no-store" });
-  if(r.status === 404) throw new Error("لم تُنشر الدرجات بعد. راجع أستاذ المادة.");
+  if(!depId) throw new Error("امسح باركود قسمك من الملصق المعلّق في القسم.");
+  const r = await fetch("grades-" + depId + ".json?t=" + Date.now(), { cache: "no-store" });
+  if(r.status === 404) throw new Error("لم تُنشر درجات هذا القسم بعد. راجع أستاذ المادة.");
   if(!r.ok) throw new Error("تعذّر تحميل الدرجات الآن. حاول بعد قليل.");
   return gradesDB = await r.json();
 }
@@ -146,6 +147,7 @@ async function staticLookup(name){
 }
 const params = new URLSearchParams(location.search);
 let apiBase = params.get("api") || "";
+const depId = /^[A-Za-z0-9_-]{1,40}$/.test(params.get("d") || "") ? params.get("d") : "";
 if(apiBase && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(apiBase) && !/^http:\/\/127\.0\.0\.1:5000$/.test(apiBase)) apiBase = "";
 
 async function fromHash(){
@@ -162,7 +164,7 @@ async function fromHash(){
   if(!apiBase){
     $("qIntro").textContent = "اكتب اسمك الثلاثي كما هو في سجلات القسم، وإن تشابه اسمك مع زميل فاكتبه رباعياً.";
     $("qNo").remove(); $("qNoL").remove();
-    loadDB().then(db => { $("qHint").textContent = "آخر تحديث للدرجات: " + (db.g || "—"); if(db.t){ $("hTerm").textContent = String(db.t).replace(/\s*\|\s*/g, " — "); $("hTerm").classList.remove("hide"); } }).catch(err => { $("qHint").textContent = err.message; });
+    loadDB().then(db => { $("qHint").textContent = "آخر تحديث للدرجات: " + (db.g || "—"); if(db.dn) $("hInst").textContent = (db.i || "جامعة المأمون") + " — " + db.dn; if(db.t){ $("hTerm").textContent = String(db.t).replace(/\s*\|\s*/g, " — "); $("hTerm").classList.remove("hide"); } }).catch(err => { $("qHint").textContent = err.message; });
   }
   $("look").onsubmit = async e => {
     e.preventDefault(); const msg = $("qMsg"); msg.style.display = "none"; $("qBtn").disabled = true; $("qBtn").textContent = "جارٍ البحث…";
